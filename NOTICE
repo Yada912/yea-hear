@@ -1,0 +1,8 @@
+Required Notice: yea-hear. Copyright 2026 Yada912 (https://github.com/Yada912/yea-hear)
+
+This project is licensed under the PolyForm Noncommercial License 1.0.0
+(SPDX: PolyForm-Noncommercial-1.0.0). You may use, study, change and share it for any
+noncommercial purpose. Commercial use needs separate written permission from the copyright holder.
+
+The app also contains software under other terms, which keep applying to those parts:
+- AndroidX, Jetpack Compose, Media3, Kotlin and kotlinx libraries: Apache License 2.0
