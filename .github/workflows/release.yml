@@ -12,8 +12,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: 21
@@ -25,6 +25,7 @@ jobs:
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.0" > /dev/null
       - name: Test and build preview APK
         run: |
+          chmod +x gradlew
           ./gradlew --console=plain :core:test :app:assemblePreview
           cp app/build/outputs/apk/preview/app-preview.apk yea-hear.apk
           sha256sum yea-hear.apk | tee yea-hear.apk.sha256

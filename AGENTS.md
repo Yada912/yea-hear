@@ -1,6 +1,6 @@
 # Guide for AI agents
 
-yea-hear is a lightweight, ad-free Android music player (version 0.0.5) with independent Left/Right
+yea-hear is a lightweight, ad-free Android music player (version 0.1) with independent Left/Right
 per-device EQ, LAN multi-device synchronized playback, and a modular pure-black OLED UI. Its core
 constraint is **minimum CPU, battery, and APK overhead** — never trade runtime lightness for
 convenience without a documented decision. This file is all you need to start. `CLAUDE.md` points here.

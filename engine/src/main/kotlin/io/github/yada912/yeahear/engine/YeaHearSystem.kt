@@ -698,7 +698,7 @@ class YeaHearSystem(context: Context) {
         val decodersText = decoders.joinToString { "\"$it\"" }
         return """
             {
-              "app": "yea-hear 0.0.5",
+              "app": "yea-hear 0.1",
               "manufacturer": "${Build.MANUFACTURER}",
               "model": "${Build.MODEL}",
               "sdk": ${Build.VERSION.SDK_INT},

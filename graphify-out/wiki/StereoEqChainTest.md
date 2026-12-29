@@ -17,12 +17,11 @@
 
 ## Relationships
 
+- [StereoEqChain](StereoEqChain.md) (4 shared connections)
 - [StereoEqProfile](StereoEqProfile.md) (4 shared connections)
-- [StereoEqChain](StereoEqChain.md) (3 shared connections)
-- [PlayerConfig](PlayerConfig.md) (2 shared connections)
+- [StereoEqChainTest.kt](StereoEqChainTest.kt.md) (2 shared connections)
 - [README.md](README.md.md) (1 shared connections)
-- [Modules](Modules.md) (1 shared connections)
-- [LightweightSpectrum](LightweightSpectrum.md) (1 shared connections)
+- [StereoEqChain.kt](StereoEqChain.kt.md) (1 shared connections)
 
 ## Source Files
 

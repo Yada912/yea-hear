@@ -9,7 +9,7 @@
 ### calls
 - [SyncEngine](SyncEngine.md) `EXTRACTED`
 - [QueueEngine](QueueEngine.md) `EXTRACTED`
-- [AudioOutputMonitor](AudioOutputMonitor.md) `EXTRACTED`
+- AudioOutputMonitor `EXTRACTED`
 - InnerTubeClient `EXTRACTED`
 - [AtomicJsonStore](AtomicJsonStore.md) `EXTRACTED`
 - ArtworkLoader `EXTRACTED`
@@ -29,7 +29,7 @@
 - [EqualizerScreen.kt](EqualizerScreen.kt.md) `EXTRACTED`
 - [LockscreenPlayerActivity.kt](LockscreenPlayerActivity.kt.md) `EXTRACTED`
 - [SearchQueueScreen.kt](SearchQueueScreen.kt.md) `EXTRACTED`
-- SyncScreen.kt `EXTRACTED`
+- [SyncScreen.kt](SyncScreen.kt.md) `EXTRACTED`
 - PlayerViewModel.kt `EXTRACTED`
 - YeaHearApp.kt `EXTRACTED`
 
@@ -66,7 +66,7 @@
 - OutputProfileStoreData `EXTRACTED`
 - SearchQueueScreen() `EXTRACTED`
 - SyncScreen() `EXTRACTED`
-- [Where things are](Where_things_are.md) `INFERRED`
+- Where things are `INFERRED`
 - ExpandedOledLockscreen() `EXTRACTED`
 - SearchResultItem `EXTRACTED`
 - DeviceAudioProfile `EXTRACTED`

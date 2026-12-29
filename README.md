@@ -1,6 +1,6 @@
 # yea-hear
 
-**Version 0.0.5 (Preview).** A lightweight, ad-free Android music player with independent Left/Right
+**Version 0.1.** A lightweight, ad-free Android music player with independent Left/Right
 per-device equalization, synchronized multi-device LAN playback, and a modular JSON-driven pure-black
 OLED interface.
 

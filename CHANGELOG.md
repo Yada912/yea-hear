@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1 (2026-12-29)
+
+- Bumped version to `0.1` (`versionCode = 2`).
+- Fixed GitHub Actions `CI` and `Release` workflows for SHA-256 repositories (`actions/checkout@v7`,
+  `actions/setup-java@v6`) and restored executable mode (`100755`) on `gradlew`.
+- Published signed preview APK (`yea-hear.apk`) and checksum (`yea-hear.apk.sha256`) on GitHub Releases.
+
 ## 0.0.5 (2026-12-29)
 
 Initial preview release of `yea-hear`:

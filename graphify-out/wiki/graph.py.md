@@ -19,7 +19,7 @@
 ## Relationships
 
 - [PlayerConfig](PlayerConfig.md) (1 shared connections)
-- [SyncMessage](SyncMessage.md) (1 shared connections)
+- [SyncEngine](SyncEngine.md) (1 shared connections)
 - [InnerTubeModels](InnerTubeModels.md) (1 shared connections)
 - [QueueEngine](QueueEngine.md) (1 shared connections)
 - [YeaHearSystem.kt](YeaHearSystem.kt.md) (1 shared connections)

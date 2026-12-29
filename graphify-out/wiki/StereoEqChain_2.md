@@ -7,7 +7,7 @@
 ## Connections by Relation
 
 ### calls
-- [StereoLimiter](StereoLimiter.md) `EXTRACTED`
+- StereoLimiter `EXTRACTED`
 - ChannelBiquad `EXTRACTED`
 - .independentLeftRightEqBoostsOnlySelectedChannel() `EXTRACTED`
 - .limiterPreventsHardClippingAboveCeiling() `EXTRACTED`
@@ -24,8 +24,8 @@
 - [YeaHearSystem.kt](YeaHearSystem.kt.md) `EXTRACTED`
 - [EqualizerScreen.kt](EqualizerScreen.kt.md) `EXTRACTED`
 - [LockscreenPlayerActivity.kt](LockscreenPlayerActivity.kt.md) `EXTRACTED`
-- SyncScreen.kt `EXTRACTED`
-- StereoEqChainTest.kt `EXTRACTED`
+- [SyncScreen.kt](SyncScreen.kt.md) `EXTRACTED`
+- [StereoEqChainTest.kt](StereoEqChainTest.kt.md) `EXTRACTED`
 - StereoEqAudioProcessor.kt `EXTRACTED`
 
 ### method
@@ -42,7 +42,7 @@
 - [StereoEqProfile](StereoEqProfile.md) `EXTRACTED`
 - [0.0.5 (2026-12-29)](0.0.5_2026-12-29.md) `INFERRED`
 - [StereoEqAudioProcessor](StereoEqAudioProcessor.md) `EXTRACTED`
-- [Where things are](Where_things_are.md) `INFERRED`
+- Where things are `INFERRED`
 
 ---
 

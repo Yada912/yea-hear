@@ -11,8 +11,8 @@ android {
         applicationId = "io.github.yada912.yeahear"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.0.5"
+        versionCode = 2
+        versionName = "0.1"
     }
 
     signingConfigs {

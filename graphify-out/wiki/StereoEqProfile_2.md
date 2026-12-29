@@ -23,7 +23,7 @@
 - [EqualizerScreen.kt](EqualizerScreen.kt.md) `EXTRACTED`
 - SyncEngine.kt `EXTRACTED`
 - SyncProtocol.kt `EXTRACTED`
-- StereoEqChainTest.kt `EXTRACTED`
+- [StereoEqChainTest.kt](StereoEqChainTest.kt.md) `EXTRACTED`
 - OutputProfileTest.kt `EXTRACTED`
 - SyncProtocolTest.kt `EXTRACTED`
 - StereoEqAudioProcessor.kt `EXTRACTED`

@@ -275,7 +275,7 @@ private fun AudioAuditCard(system: YeaHearSystem) {
     val json by produceState("") { value = withContext(Dispatchers.Default) { system.diagnosticsJson() } }
 
     SettingsSection("This Phone (Audio Audit)") {
-        Text("yea-hear 0.0.5 · PolyForm Noncommercial 1.0.0", style = hud.label, color = hud.dim)
+        Text("yea-hear 0.1 · PolyForm Noncommercial 1.0.0", style = hud.label, color = hud.dim)
         Pill(
             text = "Copy full audio audit",
             active = true,

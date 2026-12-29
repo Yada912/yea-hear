@@ -45,7 +45,7 @@
 
 ### references
 - [0.0.5 (2026-12-29)](0.0.5_2026-12-29.md) `INFERRED`
-- [Where things are](Where_things_are.md) `INFERRED`
+- Where things are `INFERRED`
 - D16 `MediaSession` `ForwardingPlayer` for hardware and lockscreen queue navigation `INFERRED`
 
 ---

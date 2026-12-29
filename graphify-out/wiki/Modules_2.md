@@ -20,7 +20,7 @@
 - EqualizerScreen() `EXTRACTED`
 - NowPlayingScreen() `EXTRACTED`
 - SettingsScreen() `EXTRACTED`
-- [AudioOutputMonitor](AudioOutputMonitor.md) `EXTRACTED`
+- AudioOutputMonitor `EXTRACTED`
 - YeaHearPlaybackService `EXTRACTED`
 - SearchQueueScreen() `EXTRACTED`
 - SyncScreen() `EXTRACTED`

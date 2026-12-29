@@ -21,13 +21,13 @@
 ### imports
 - [SettingsScreen.kt](SettingsScreen.kt.md) `EXTRACTED`
 - [YeaHearSystem.kt](YeaHearSystem.kt.md) `EXTRACTED`
-- [Theme.kt](Theme.kt.md) `EXTRACTED`
+- Theme.kt `EXTRACTED`
 - PlayerConfigTest.kt `EXTRACTED`
 
 ### references
 - [YeaHearSystem](YeaHearSystem.md) `EXTRACTED`
 - [0.0.5 (2026-12-29)](0.0.5_2026-12-29.md) `INFERRED`
-- [Where things are](Where_things_are.md) `INFERRED`
+- Where things are `INFERRED`
 - .validate() `EXTRACTED`
 - Serializable `EXTRACTED`
 - Hud `EXTRACTED`

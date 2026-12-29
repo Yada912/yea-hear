@@ -1,45 +1,45 @@
 # StereoEqChain.kt
 
-> 11 nodes · cohesion 0.20
+> 13 nodes · cohesion 0.18
 
 ## Key Concepts
 
 - **StereoEqChain.kt** (14 connections) — `core/src/main/kotlin/io/github/yada912/yeahear/core/audio/StereoEqChain.kt`
-- **TestToneGenerator.kt** (8 connections) — `engine/src/main/kotlin/io/github/yada912/yeahear/engine/audio/TestToneGenerator.kt`
+- **LightweightSpectrum** (12 connections) — `core/src/main/kotlin/io/github/yada912/yeahear/core/audio/StereoEqChain.kt`
 - **abs** (6 connections)
-- **sin** (4 connections)
-- **pi** (3 connections)
+- **.push()** (4 connections) — `core/src/main/kotlin/io/github/yada912/yeahear/core/audio/StereoEqChain.kt`
+- **D12 On-demand FFT spectrum tied to screen lifecycle** (3 connections) — `docs/DECISIONS.md`
 - **Serializable** (2 connections)
+- **.bandFreq()** (2 connections) — `core/src/main/kotlin/io/github/yada912/yeahear/core/audio/StereoEqChain.kt`
+- **.fft()** (2 connections) — `core/src/main/kotlin/io/github/yada912/yeahear/core/audio/StereoEqChain.kt`
+- **.logPosition()** (1 connections) — `core/src/main/kotlin/io/github/yada912/yeahear/core/audio/StereoEqChain.kt`
 - **cos** (1 connections)
 - **exp** (1 connections)
-- **fileoutputstream** (1 connections)
 - **log10** (1 connections)
 - **pow** (1 connections)
 
 ## Relationships
 
-- [PlayerConfig](PlayerConfig.md) (3 shared connections)
-- [NowPlayingScreen.kt](NowPlayingScreen.kt.md) (2 shared connections)
-- [StereoEqProfile](StereoEqProfile.md) (2 shared connections)
-- [StereoEqChain](StereoEqChain.md) (2 shared connections)
+- [StereoEqChain](StereoEqChain.md) (4 shared connections)
+- [StereoEqProfile](StereoEqProfile.md) (4 shared connections)
+- [EqualizerScreen.kt](EqualizerScreen.kt.md) (3 shared connections)
+- [StereoEqChainTest.kt](StereoEqChainTest.kt.md) (3 shared connections)
 - [Modules](Modules.md) (2 shared connections)
-- [StereoEqAudioProcessor](StereoEqAudioProcessor.md) (2 shared connections)
-- [EqualizerScreen.kt](EqualizerScreen.kt.md) (1 shared connections)
-- [SearchQueueScreen.kt](SearchQueueScreen.kt.md) (1 shared connections)
-- [SyncMessage](SyncMessage.md) (1 shared connections)
-- [StereoLimiter](StereoLimiter.md) (1 shared connections)
-- [LightweightSpectrum](LightweightSpectrum.md) (1 shared connections)
-- [EqChannel](EqChannel.md) (1 shared connections)
+- [0.0.5 (2026-12-29)](0.0.5_2026-12-29.md) (2 shared connections)
+- [NowPlayingScreen.kt](NowPlayingScreen.kt.md) (1 shared connections)
+- [SyncScreen.kt](SyncScreen.kt.md) (1 shared connections)
+- [SyncEngine](SyncEngine.md) (1 shared connections)
+- [StereoEqChainTest](StereoEqChainTest.md) (1 shared connections)
 
 ## Source Files
 
 - `core/src/main/kotlin/io/github/yada912/yeahear/core/audio/StereoEqChain.kt`
-- `engine/src/main/kotlin/io/github/yada912/yeahear/engine/audio/TestToneGenerator.kt`
+- `docs/DECISIONS.md`
 
 ## Audit Trail
 
-- EXTRACTED: 31 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 35 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -47,8 +47,8 @@
 
 ### references
 - [0.0.5 (2026-12-29)](0.0.5_2026-12-29.md) `INFERRED`
-- [SyncCommandListener](SyncCommandListener.md) `EXTRACTED`
-- [Where things are](Where_things_are.md) `INFERRED`
+- SyncCommandListener `EXTRACTED`
+- Where things are `INFERRED`
 - NsdManager `EXTRACTED`
 - Socket `EXTRACTED`
 - StateFlow `EXTRACTED`

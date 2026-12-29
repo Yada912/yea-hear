@@ -1,6 +1,6 @@
 # YeaHearSystem
 
-> 57 nodes · cohesion 0.07
+> 56 nodes · cohesion 0.08
 
 ## Key Concepts
 
@@ -24,27 +24,27 @@
 - **.skipNext()** (5 connections) — `engine/src/main/kotlin/io/github/yada912/yeahear/engine/YeaHearSystem.kt`
 - **.startResolvedPlayback()** (5 connections) — `engine/src/main/kotlin/io/github/yada912/yeahear/engine/YeaHearSystem.kt`
 - **YeaHearApp.kt** (4 connections) — `app/src/main/kotlin/io/github/yada912/yeahear/YeaHearApp.kt`
-- **.extractVideoId()** (4 connections) — `core/src/main/kotlin/io/github/yada912/yeahear/core/youtube/InnerTubeModels.kt`
 - **.cycleRepeat()** (4 connections) — `engine/src/main/kotlin/io/github/yada912/yeahear/engine/YeaHearSystem.kt`
 - **.observeOutputChanges()** (4 connections) — `engine/src/main/kotlin/io/github/yada912/yeahear/engine/YeaHearSystem.kt`
 - **.playYouTubeVideo()** (4 connections) — `engine/src/main/kotlin/io/github/yada912/yeahear/engine/YeaHearSystem.kt`
 - **.searchYouTube()** (4 connections) — `engine/src/main/kotlin/io/github/yada912/yeahear/engine/YeaHearSystem.kt`
-- *... and 32 more nodes in this community*
+- **.skipPrevious()** (4 connections) — `engine/src/main/kotlin/io/github/yada912/yeahear/engine/YeaHearSystem.kt`
+- *... and 31 more nodes in this community*
 
 ## Relationships
 
-- [InnerTubeModels](InnerTubeModels.md) (13 shared connections)
-- [StereoEqProfile](StereoEqProfile.md) (11 shared connections)
+- [InnerTubeModels](InnerTubeModels.md) (9 shared connections)
+- [YeaHearSystem.kt](YeaHearSystem.kt.md) (8 shared connections)
+- [OutputKind](OutputKind.md) (8 shared connections)
 - [QueueEngine](QueueEngine.md) (7 shared connections)
 - [PlayerConfig](PlayerConfig.md) (7 shared connections)
-- [Modules](Modules.md) (6 shared connections)
-- [YeaHearSystem.kt](YeaHearSystem.kt.md) (5 shared connections)
-- [SearchQueueScreen.kt](SearchQueueScreen.kt.md) (4 shared connections)
 - [SettingsScreen.kt](SettingsScreen.kt.md) (4 shared connections)
+- [Modules](Modules.md) (4 shared connections)
+- [AtomicJsonStore](AtomicJsonStore.md) (3 shared connections)
 - [NowPlayingScreen.kt](NowPlayingScreen.kt.md) (3 shared connections)
+- [0.0.5 (2026-12-29)](0.0.5_2026-12-29.md) (3 shared connections)
+- [StereoEqProfile](StereoEqProfile.md) (3 shared connections)
 - [LockscreenPlayerActivity.kt](LockscreenPlayerActivity.kt.md) (2 shared connections)
-- [SyncEngine](SyncEngine.md) (2 shared connections)
-- [AudioOutputMonitor](AudioOutputMonitor.md) (2 shared connections)
 
 ## Source Files
 
@@ -54,7 +54,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 201 (98%)
+- EXTRACTED: 198 (98%)
 - INFERRED: 4 (2%)
 - AMBIGUOUS: 0 (0%)
 

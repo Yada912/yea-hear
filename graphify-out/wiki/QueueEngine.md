@@ -35,16 +35,15 @@
 
 - [YeaHearSystem.kt](YeaHearSystem.kt.md) (9 shared connections)
 - [YeaHearSystem](YeaHearSystem.md) (7 shared connections)
-- [0.0.5 (2026-12-29)](0.0.5_2026-12-29.md) (2 shared connections)
+- [0.0.5 (2026-12-29)](0.0.5_2026-12-29.md) (4 shared connections)
+- [SyncEngine](SyncEngine.md) (4 shared connections)
 - [NowPlayingScreen.kt](NowPlayingScreen.kt.md) (2 shared connections)
 - [SearchQueueScreen.kt](SearchQueueScreen.kt.md) (2 shared connections)
-- [SyncMessage](SyncMessage.md) (2 shared connections)
-- [PlayerConfig](PlayerConfig.md) (2 shared connections)
-- [YeaHearPlaybackService.kt](YeaHearPlaybackService.kt.md) (1 shared connections)
-- [Where things are](Where_things_are.md) (1 shared connections)
+- [StereoEqChainTest.kt](StereoEqChainTest.kt.md) (2 shared connections)
 - [Modules](Modules.md) (1 shared connections)
-- [InnerTubeModels](InnerTubeModels.md) (1 shared connections)
-- [SyncCommandListener](SyncCommandListener.md) (1 shared connections)
+- [AtomicJsonStore](AtomicJsonStore.md) (1 shared connections)
+- [graph.py](graph.py.md) (1 shared connections)
+- [README.md](README.md.md) (1 shared connections)
 
 ## Source Files
 

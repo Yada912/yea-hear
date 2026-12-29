@@ -1,13 +1,13 @@
 # Status
 
-Updated after build and verification of version 0.0.5 (Preview). **No physical Android phone has run this code yet.**
+Updated after build and verification of version 0.1. **No physical Android phone has run this code yet.**
 
 ## Proven on JVM / local build host
 
 - Pure-Kotlin `:core` unit tests (`./gradlew.bat --console=plain :core:test`): **24/24 passed**, 0 failed, 0 skipped across `InnerTubeModelsTest` (4), `OutputProfileTest` (2), `PlayerConfigTest` (4), `QueueEngineTest` (5), `StereoEqChainTest` (6), and `SyncProtocolTest` (3).
 - Android Debug build (`:app:assembleDebug`): **PASS** — `app/build/outputs/apk/debug/app-debug.apk` (**14.93 MB**).
 - Android Preview build (`:app:assemblePreview`, R8-minified + resource-shrunk + `lintVitalPreview`, signed with `app/preview.keystore`): **PASS** — `app/build/outputs/apk/preview/app-preview.apk` (**2.09 MB**). Zero Kotlin compiler warnings across `:core`, `:engine`, and `:app`.
-- Knowledge graph (`py -3 scripts/graph.py`): **PASS** — 781 nodes, 1,905 edges, 44 communities, 54 wiki articles (`graphify-out/wiki/index.md`), 25 `D*`/`R*` notes indexed with 12 deterministic cross-links added; `py -3 -m graphify query "ArtworkLoader"` verified.
+- Knowledge graph (`py -3 scripts/graph.py`): **PASS** — 783 nodes, 1,908 edges, 34 communities, 44 wiki articles (`graphify-out/wiki/index.md`), 25 `D*`/`R*` notes indexed with 10 deterministic cross-links added; `py -3 -m graphify query "ArtworkLoader"` verified.
 
 ## Not proven (requires real Android hardware)
 
