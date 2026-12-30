@@ -15,6 +15,8 @@ class PlayerConfigTest {
     @Test
     fun defaultConfigRoundTripsCleanly() {
         val original = PlayerConfig()
+        assertTrue(original.lockscreen.showLyrics)
+        assertTrue(original.behavior.backgroundPlayback)
         val encoded = PlayerConfigCodec.encode(original)
         val result = PlayerConfigCodec.decode(encoded)
         assertTrue(result.isValid)

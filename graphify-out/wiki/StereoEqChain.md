@@ -1,57 +1,48 @@
 # StereoEqChain
 
-> 20 nodes · cohesion 0.14
+> God node · 26 connections · `core/src/main/kotlin/io/github/yada912/yeahear/core/audio/StereoEqChain.kt`
 
-## Key Concepts
+**Community:** [StereoEqProfile](StereoEqProfile.md)
 
-- **StereoEqChain** (26 connections) — `core/src/main/kotlin/io/github/yada912/yeahear/core/audio/StereoEqChain.kt`
-- **.process()** (9 connections) — `core/src/main/kotlin/io/github/yada912/yeahear/core/audio/StereoEqChain.kt`
-- **.isBypass()** (7 connections) — `core/src/main/kotlin/io/github/yada912/yeahear/core/audio/StereoEqChain.kt`
-- **StereoLimiter** (7 connections) — `core/src/main/kotlin/io/github/yada912/yeahear/core/audio/StereoEqChain.kt`
-- **ChannelBiquad** (6 connections) — `core/src/main/kotlin/io/github/yada912/yeahear/core/audio/StereoEqChain.kt`
-- **.configure()** (5 connections) — `core/src/main/kotlin/io/github/yada912/yeahear/core/audio/StereoEqChain.kt`
-- **Invariants That Must Hold** (5 connections) — `docs/ARCHITECTURE.md`
-- **.targetChannelGains()** (4 connections) — `core/src/main/kotlin/io/github/yada912/yeahear/core/audio/StereoEqChain.kt`
-- **FloatArray** (3 connections)
-- **.reset()** (3 connections) — `core/src/main/kotlin/io/github/yada912/yeahear/core/audio/StereoEqChain.kt`
-- **.process()** (3 connections) — `core/src/main/kotlin/io/github/yada912/yeahear/core/audio/StereoEqChain.kt`
-- **.diagnosticsJson()** (3 connections) — `engine/src/main/kotlin/io/github/yada912/yeahear/engine/YeaHearSystem.kt`
-- **.configurePeak()** (2 connections) — `core/src/main/kotlin/io/github/yada912/yeahear/core/audio/StereoEqChain.kt`
-- **.step()** (2 connections) — `core/src/main/kotlin/io/github/yada912/yeahear/core/audio/StereoEqChain.kt`
-- **.preset()** (2 connections) — `core/src/main/kotlin/io/github/yada912/yeahear/core/audio/StereoEqChain.kt`
-- **.normalized()** (2 connections) — `core/src/main/kotlin/io/github/yada912/yeahear/core/audio/StereoEqChain.kt`
-- **.baseWrap()** (2 connections) — `core/src/main/kotlin/io/github/yada912/yeahear/core/audio/StereoEqChain.kt`
-- **D11 Attenuation-only L/R balance** (2 connections) — `docs/DECISIONS.md`
-- **.reset()** (1 connections) — `core/src/main/kotlin/io/github/yada912/yeahear/core/audio/StereoEqChain.kt`
-- **.reset()** (1 connections) — `core/src/main/kotlin/io/github/yada912/yeahear/core/audio/StereoEqChain.kt`
+## Connections by Relation
 
-## Relationships
+### calls
+- StereoLimiter `EXTRACTED`
+- ChannelBiquad `EXTRACTED`
+- .independentLeftRightEqBoostsOnlySelectedChannel() `EXTRACTED`
+- .limiterPreventsHardClippingAboveCeiling() `EXTRACTED`
 
-- [StereoEqProfile](StereoEqProfile.md) (8 shared connections)
-- [0.0.5 (2026-12-29)](0.0.5_2026-12-29.md) (5 shared connections)
-- [StereoEqChain.kt](StereoEqChain.kt.md) (4 shared connections)
-- [StereoEqChainTest](StereoEqChainTest.md) (4 shared connections)
-- [EqualizerScreen.kt](EqualizerScreen.kt.md) (3 shared connections)
-- [Modules](Modules.md) (3 shared connections)
-- [NowPlayingScreen.kt](NowPlayingScreen.kt.md) (2 shared connections)
-- [SyncScreen.kt](SyncScreen.kt.md) (2 shared connections)
-- [AtomicJsonStore](AtomicJsonStore.md) (2 shared connections)
-- [LockscreenPlayerActivity.kt](LockscreenPlayerActivity.kt.md) (1 shared connections)
-- [StereoEqChainTest.kt](StereoEqChainTest.kt.md) (1 shared connections)
-- [YeaHearSystem.kt](YeaHearSystem.kt.md) (1 shared connections)
+### contains
+- StereoEqChain.kt `EXTRACTED`
 
-## Source Files
+### documents
+- [Modules](Modules.md) `EXTRACTED`
+- D2 Pure-Kotlin 10-band L/R DSP instead of `AudioEffect.Equalizer` or C++/JNI `EXTRACTED`
 
-- `core/src/main/kotlin/io/github/yada912/yeahear/core/audio/StereoEqChain.kt`
-- `docs/ARCHITECTURE.md`
-- `docs/DECISIONS.md`
-- `engine/src/main/kotlin/io/github/yada912/yeahear/engine/YeaHearSystem.kt`
+### imports
+- [NowPlayingScreen.kt](NowPlayingScreen.kt.md) `EXTRACTED`
+- [YeaHearSystem.kt](YeaHearSystem.kt.md) `EXTRACTED`
+- [LockscreenPlayerActivity.kt](LockscreenPlayerActivity.kt.md) `EXTRACTED`
+- [EqualizerScreen.kt](EqualizerScreen.kt.md) `EXTRACTED`
+- SyncScreen.kt `EXTRACTED`
+- StereoEqChainTest.kt `EXTRACTED`
+- StereoEqAudioProcessor.kt `EXTRACTED`
 
-## Audit Trail
+### method
+- .process() `EXTRACTED`
+- .isBypass() `EXTRACTED`
+- .configure() `EXTRACTED`
+- .targetChannelGains() `EXTRACTED`
+- .formatBalanceReadout() `EXTRACTED`
+- .reset() `EXTRACTED`
+- .preset() `EXTRACTED`
+- .formatBandLabel() `EXTRACTED`
 
-- EXTRACTED: 60 (91%)
-- INFERRED: 6 (9%)
-- AMBIGUOUS: 0 (0%)
+### references
+- [StereoEqProfile](StereoEqProfile.md) `EXTRACTED`
+- [0.0.5 (2026-12-29)](0.0.5_2026-12-29.md) `INFERRED`
+- [StereoEqAudioProcessor](StereoEqAudioProcessor.md) `EXTRACTED`
+- Where things are `INFERRED`
 
 ---
 

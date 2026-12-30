@@ -23,8 +23,8 @@
 
 ## Relationships
 
-- [SyncEngine](SyncEngine.md) (2 shared connections)
-- [YeaHearSystem.kt](YeaHearSystem.kt.md) (2 shared connections)
+- [SyncEngine](SyncEngine.md) (3 shared connections)
+- [YeaHearSystem.kt](YeaHearSystem.kt.md) (1 shared connections)
 
 ## Source Files
 

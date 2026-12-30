@@ -34,15 +34,16 @@ and call its methods — no Android audio or socket code lives in Compose screen
 
 | Module | Responsibility | Key Types |
 | --- | --- | --- |
-| `:core` | Pure Kotlin logic, zero Android imports, JVM unit tests | `PlayerConfig`, `StereoEqChain`, `OutputKeyResolver`, `OutputProfileManager`, `QueueEngine`, `InnerTubeModels`, `SyncCodec`, `ClockSyncFilter`, `DriftController` |
-| `:engine` | Android audio, Media3 service, USB/BT detection, HTTP, LAN sync | `YeaHearSystem`, `StereoEqAudioProcessor`, `TestToneGenerator`, `AudioOutputMonitor`, `InnerTubeClient`, `SyncEngine`, `YeaHearPlaybackService`, `AtomicJsonStore` |
-| `:app` | Pure-black OLED Compose UI + expanded lockscreen activity | `Hud`, `NowPlayingScreen`, `EqualizerScreen`, `SearchQueueScreen`, `SyncScreen`, `SettingsScreen`, `LockscreenPlayerActivity` |
+| `:core` | Pure Kotlin logic, zero Android imports, JVM unit tests | `PlayerConfig`, `StereoEqChain`, `OutputKeyResolver`, `OutputProfileManager`, `QueueEngine`, `InnerTubeModels`, `YtMusicAuth`, `YtMusicBrowse`, `LrcParser`, `SyncCodec`, `ClockSyncFilter`, `DriftController` |
+| `:engine` | Android audio, Media3 service, USB/BT detection, HTTP, LAN sync | `YeaHearSystem`, `StereoEqAudioProcessor`, `TestToneGenerator`, `AudioOutputMonitor`, `InnerTubeClient`, `YtMusicClient`, `LyricsClient`, `ArtworkLoader`, `SyncEngine`, `YeaHearPlaybackService`, `AtomicJsonStore` |
+| `:app` | Pure-black OLED Compose UI + login & lockscreen activities | `Hud`, `HomeFeedScreen`, `NowPlayingScreen`, `EqualizerScreen`, `SearchQueueScreen`, `SyncScreen`, `SettingsScreen`, `YtMusicLoginActivity`, `LockscreenPlayerActivity` |
 
 ## Threads & Coroutines
 
 | Thread / Dispatcher | Work |
 | --- | --- |
-| Main / `Main.immediate` | Compose UI rendering, `YeaHearSystem` state emission, ExoPlayer calls |
+| Main / `Main.immediate` | Compose UI rendering, `YeaHearSystem` state emission, `MediaController` / ExoPlayer calls |
+| Adaptive progress loop | 250 ms while `MainActivity` or `LockscreenPlayerActivity` is visible, 5 s while minimized/screen-off, 1.5 s while paused |
 | ExoPlayer audio thread | `StereoEqAudioProcessor.queueInput()` (zero heap allocations in steady state) |
 | `Dispatchers.IO` | `InnerTubeClient` HTTP POSTs, `TestToneGenerator` WAV write, `SyncEngine` TCP/UDP loops |
 | `Dispatchers.Default` | `diagnosticsJson()` codec scan when opening Settings |

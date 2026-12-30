@@ -25,6 +25,8 @@ import io.github.yada912.yeahear.engine.audio.StereoEqAudioProcessor
  */
 @UnstableApi
 object PlaybackEngineHolder {
+    const val EXTRA_OPEN_PLAYER = "io.github.yada912.yeahear.OPEN_PLAYER"
+
     val eqProcessor = StereoEqAudioProcessor()
 
     @Volatile
@@ -37,6 +39,13 @@ object PlaybackEngineHolder {
     var onSkipNext: (() -> Unit)? = null
     var onSkipPrevious: (() -> Unit)? = null
     var hasQueueItems: (() -> Boolean)? = null
+    var backgroundPlaybackEnabled: () -> Boolean = { true }
+    var pauseOnUnplugEnabled: () -> Boolean = { true }
+    var onSessionServiceStateChanged: ((Boolean) -> Unit)? = null
+
+    fun applyBecomingNoisy(enabled: Boolean) {
+        player?.setHandleAudioBecomingNoisy(enabled)
+    }
 
     private val playerListener = object : Player.Listener {
         override fun onPlaybackStateChanged(playbackState: Int) {
@@ -80,7 +89,7 @@ object PlaybackEngineHolder {
                         .build(),
                     true,
                 )
-                .setHandleAudioBecomingNoisy(true)
+                .setHandleAudioBecomingNoisy(pauseOnUnplugEnabled())
                 .setWakeMode(C.WAKE_MODE_NETWORK)
                 .build()
             created.addListener(playerListener)
@@ -115,6 +124,14 @@ class YeaHearPlaybackService : MediaSessionService() {
 
     override fun onCreate() {
         super.onCreate()
+        PlaybackEngineHolder.onSessionServiceStateChanged?.invoke(true)
+        setListener(
+            object : MediaSessionService.Listener {
+                override fun onForegroundServiceStartNotAllowedException() {
+                    // Android 12+ may defer foreground promotion if triggered while backgrounded.
+                }
+            },
+        )
         val player = PlaybackEngineHolder.getOrCreatePlayer(this)
         // Expose queue-backed Next/Previous commands to lockscreen, notification, and BT buttons.
         val sessionPlayer = object : ForwardingPlayer(player) {
@@ -160,11 +177,14 @@ class YeaHearPlaybackService : MediaSessionService() {
 
         val launchIntent = packageManager.getLaunchIntentForPackage(packageName)
         val builder = MediaSession.Builder(this, sessionPlayer)
+            .setCallback(object : MediaSession.Callback {})
         if (launchIntent != null) {
+            launchIntent.addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP)
+            launchIntent.putExtra(PlaybackEngineHolder.EXTRA_OPEN_PLAYER, true)
             val pi = PendingIntent.getActivity(
                 this,
                 0,
-                launchIntent.addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
+                launchIntent,
                 PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
             )
             builder.setSessionActivity(pi)
@@ -176,12 +196,19 @@ class YeaHearPlaybackService : MediaSessionService() {
 
     override fun onTaskRemoved(rootIntent: Intent?) {
         val p = mediaSession?.player
-        if (p == null || !p.playWhenReady || p.mediaItemCount == 0) {
+        val keepPlaying = PlaybackEngineHolder.backgroundPlaybackEnabled() &&
+            p != null &&
+            p.playWhenReady &&
+            p.playbackState != Player.STATE_IDLE &&
+            p.playbackState != Player.STATE_ENDED
+        if (!keepPlaying) {
+            p?.pause()
             stopSelf()
         }
     }
 
     override fun onDestroy() {
+        PlaybackEngineHolder.onSessionServiceStateChanged?.invoke(false)
         mediaSession?.release()
         mediaSession = null
         PlaybackEngineHolder.release()

@@ -16,14 +16,14 @@
 - .preset() `EXTRACTED`
 
 ### contains
-- [StereoEqChain.kt](StereoEqChain.kt.md) `EXTRACTED`
+- StereoEqChain.kt `EXTRACTED`
 
 ### imports
 - [YeaHearSystem.kt](YeaHearSystem.kt.md) `EXTRACTED`
 - [EqualizerScreen.kt](EqualizerScreen.kt.md) `EXTRACTED`
 - SyncEngine.kt `EXTRACTED`
 - SyncProtocol.kt `EXTRACTED`
-- [StereoEqChainTest.kt](StereoEqChainTest.kt.md) `EXTRACTED`
+- StereoEqChainTest.kt `EXTRACTED`
 - OutputProfileTest.kt `EXTRACTED`
 - SyncProtocolTest.kt `EXTRACTED`
 - StereoEqAudioProcessor.kt `EXTRACTED`

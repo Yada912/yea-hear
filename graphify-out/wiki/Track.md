@@ -1,6 +1,6 @@
 # Track
 
-> God node · 25 connections · `core/src/main/kotlin/io/github/yada912/yeahear/core/playback/QueueEngine.kt`
+> God node · 28 connections · `core/src/main/kotlin/io/github/yada912/yeahear/core/playback/QueueEngine.kt`
 
 **Community:** [QueueEngine](QueueEngine.md)
 
@@ -19,17 +19,19 @@
 - [SearchQueueScreen.kt](SearchQueueScreen.kt.md) `EXTRACTED`
 - SyncProtocol.kt `EXTRACTED`
 - QueueEngineTest.kt `EXTRACTED`
+- LyricsClient.kt `EXTRACTED`
 
 ### references
 - QueueState `EXTRACTED`
 - .playTrack() `EXTRACTED`
 - QueueSnapshot `EXTRACTED`
+- .resolveLyrics() `EXTRACTED`
 - .refreshTrackStream() `EXTRACTED`
+- .startResolvedPlayback() `EXTRACTED`
 - PlayTrack `EXTRACTED`
 - .setQueue() `EXTRACTED`
 - .addLocalAudioTracks() `EXTRACTED`
 - .shuffledKeepingFirst() `EXTRACTED`
-- .startResolvedPlayback() `EXTRACTED`
 - Serializable `EXTRACTED`
 - PlayAtEpoch `EXTRACTED`
 - .playNext() `EXTRACTED`
@@ -38,6 +40,7 @@
 - .enqueue() `EXTRACTED`
 - .replaceTrackData() `EXTRACTED`
 - .onRemotePlayAtEpoch() `EXTRACTED`
+- .fetchTrackContextAndLyrics() `EXTRACTED`
 
 ---
 

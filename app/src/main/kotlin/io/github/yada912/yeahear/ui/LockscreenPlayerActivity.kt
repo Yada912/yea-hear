@@ -36,6 +36,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
@@ -44,6 +46,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.media3.common.util.UnstableApi
 import io.github.yada912.yeahear.YeaHearApp
 import io.github.yada912.yeahear.core.audio.StereoEqChain
+import io.github.yada912.yeahear.core.lyrics.LrcParser
 import io.github.yada912.yeahear.engine.YeaHearSystem
 import kotlinx.coroutines.delay
 import java.text.SimpleDateFormat
@@ -80,6 +83,16 @@ class LockscreenPlayerActivity : ComponentActivity() {
             }
         }
     }
+
+    override fun onStart() {
+        super.onStart()
+        (application as YeaHearApp).system.onUiForegroundChanged(true)
+    }
+
+    override fun onStop() {
+        (application as YeaHearApp).system.onUiForegroundChanged(false)
+        super.onStop()
+    }
 }
 
 @UnstableApi
@@ -94,6 +107,7 @@ private fun ExpandedOledLockscreen(
     val playback by system.playback.collectAsStateWithLifecycle()
     val profile by system.activeProfile.collectAsStateWithLifecycle()
     val route by system.outputs.collectAsStateWithLifecycle()
+    val lyrics by system.lyrics.collectAsStateWithLifecycle()
 
     LaunchedEffect(playback.isPlaying) {
         onKeepScreenOn(playback.isPlaying)
@@ -134,9 +148,15 @@ private fun ExpandedOledLockscreen(
             verticalArrangement = Arrangement.SpaceBetween,
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 TelemetryBadge("${route.active.displayName} · ${StereoEqChain.formatBalanceReadout(profile.eq.balanceDb)}")
                 Spacer(Modifier.weight(1f))
+                Pill(
+                    text = "Lyrics",
+                    icon = "lyrics",
+                    active = ls.showLyrics,
+                    onClick = { system.updateConfig { it.copy(lockscreen = it.lockscreen.copy(showLyrics = !it.lockscreen.showLyrics)) } },
+                )
                 IconRailButton("close", false, "Exit OLED view", onClose)
             }
 
@@ -161,6 +181,50 @@ private fun ExpandedOledLockscreen(
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
+
+                // Optional Spotify-style minimal 3-line synced focus block on OLED lockscreen
+                val doc = lyrics
+                if (ls.showLyrics && doc != null && doc.lines.isNotEmpty() && !doc.isInstrumental) {
+                    val activeIdx = if (doc.isSynced) {
+                        LrcParser.activeLineIndex(doc.lines, playback.positionMs).coerceAtLeast(0)
+                    } else {
+                        0
+                    }
+                    Column(
+                        Modifier.fillMaxWidth().padding(top = 12.dp, start = 8.dp, end = 8.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        if (activeIdx > 0) {
+                            Text(
+                                text = doc.lines[activeIdx - 1].text,
+                                style = hud.label,
+                                color = hud.dim.copy(alpha = 0.55f),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                textAlign = TextAlign.Center,
+                            )
+                        }
+                        Text(
+                            text = doc.lines[activeIdx].text,
+                            style = hud.title.copy(fontWeight = FontWeight.Bold),
+                            color = hud.text,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
+                            textAlign = TextAlign.Center,
+                        )
+                        if (activeIdx + 1 < doc.lines.size) {
+                            Text(
+                                text = doc.lines[activeIdx + 1].text,
+                                style = hud.label,
+                                color = hud.dim.copy(alpha = 0.55f),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                textAlign = TextAlign.Center,
+                            )
+                        }
+                    }
+                }
             }
 
             Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(20.dp)) {

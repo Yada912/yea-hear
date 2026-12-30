@@ -1,11 +1,10 @@
 # graph.py
 
-> 11 nodes · cohesion 0.20
+> 10 nodes · cohesion 0.22
 
 ## Key Concepts
 
 - **graph.py** (9 connections) — `scripts/graph.py`
-- **json** (6 connections)
 - **main()** (3 connections) — `scripts/graph.py`
 - **graphify()** (2 connections) — `scripts/graph.py`
 - **os** (1 connections)
@@ -18,11 +17,7 @@
 
 ## Relationships
 
-- [PlayerConfig](PlayerConfig.md) (1 shared connections)
-- [SyncEngine](SyncEngine.md) (1 shared connections)
-- [InnerTubeModels](InnerTubeModels.md) (1 shared connections)
-- [QueueEngine](QueueEngine.md) (1 shared connections)
-- [YeaHearSystem.kt](YeaHearSystem.kt.md) (1 shared connections)
+- [LyricsEngine.kt](LyricsEngine.kt.md) (1 shared connections)
 
 ## Source Files
 
@@ -30,7 +25,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 16 (100%)
+- EXTRACTED: 11 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

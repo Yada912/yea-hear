@@ -97,3 +97,26 @@ compact lockscreen card, and Bluetooth headset buttons while delegating straight
 `ArtworkLoader` downloads and downsamples album covers with stdlib `HttpURLConnection` and
 `BitmapFactory` into a 6 MB `LruCache`, avoiding Glide/Coil APK overhead. `QueueSnapshot` persists
 through `AtomicJsonStore` to `queue_state.json` on queue edits, track changes, and pause.
+
+## D18 On-demand WebView sign-in with `SAPISIDHASH` for YouTube Music (`WEB_REMIX`)
+`YtMusicLoginActivity` opens a disposable Android `WebView` only during login to capture the user's
+YouTube Music cookie (`__Secure-3PAPISID` / `SAPISID`) and `VISITOR_DATA`, then closes immediately
+so zero WebView runs in the background. `YtMusicClient` sends authenticated `WEB_REMIX` JSON calls
+using SHA-1 `SAPISIDHASH` headers over stdlib `HttpURLConnection` (R9). Cookies stay locally in
+`ytm_account.json` (`allowBackup="false"`) and are never logged or exported in `diagnosticsJson()`.
+
+## D19 Dual-source synced lyrics (LRCLIB + YouTube Music fallback) with optional lockscreen display
+`LyricsClient` queries open LRC records from LRCLIB (`/api/get` then `/api/search`) first and falls
+back to YouTube Music `browse(MPLYt...)` (`timedLyricsData` or plain text), preferring synced
+results closest in duration (R10). `LrcParser.activeLineIndex` runs O(log N) binary search over
+cached lines, powering both Spotify-style tap-to-seek lyrics in `NowPlayingScreen` and an optional
+3-line focus block in `LockscreenPlayerActivity` controlled by `lockscreen.showLyrics`.
+
+## D20 `MediaController` session binding, `MediaButtonReceiver`, and adaptive progress cadence
+`YeaHearSystem.ensureServiceStarted()` binds `YeaHearPlaybackService` via Media3 `MediaController`
++ `SessionToken` instead of raw `startForegroundService()`, letting Media3 promote to a real
+`mediaPlayback` foreground service automatically when playback starts without risking
+`ForegroundServiceDidNotStartInTimeException`. `MediaButtonReceiver` handles headset/Bluetooth
+buttons while minimized or locked, `onTaskRemoved()` honors `behavior.backgroundPlayback`, and
+`onUiForegroundChanged()` relaxes the progress/expiry loop from 250 ms (UI visible) to 5 s
+(minimized/screen-off) to minimize background CPU wakeups.

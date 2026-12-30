@@ -1,5 +1,27 @@
 # Changelog
 
+## Unreleased (after 0.1)
+
+- **YouTube Music account & scenes (`D18`, `R9`)**:
+  - On-demand WebView sign-in (`YtMusicLoginActivity`) + cookie-paste fallback storing session
+    locally in `ytm_account.json` (`SAPISIDHASH` auth, never logged or exported).
+  - Pure-Kotlin `YtMusicAuth` and `YtMusicBrowse` parsers + `YtMusicClient` for **Home** (mood
+    chips, Listen again, Song mixes), **Explore**, **Library** (Playlists, Liked, History, Albums,
+    Artists), Album/Playlist/Artist detail pages, **Up Next** (automix chips + save queue to
+    playlist), **Related**, **Like/Dislike**, **Add to Playlist**, and **Radio Mix**.
+  - Persistent OLED **Mini-Player Bar** above a clean 5-tab bottom navigation (`Home`, `Play`,
+    `Search`, `EQ`, `Sync`; `Config` via top bar gear icon).
+- **Spotify-style synced lyrics (`D19`, `R10`)**:
+  - Pure-Kotlin `LrcParser` (O(log N) binary-search active-line lookup, multi-tag/offset support,
+    YouTube title cleanup) + dual-source `LyricsClient` (LRCLIB + YouTube Music `MPLYt*` fallback).
+  - Interactive tap-to-seek **LYRICS** tab on **Play**, plus an optional minimal 3-line synced
+    focus block on **OLED Lockscreen** toggled via `lockscreen.showLyrics` or the lockscreen pill.
+- **Hardened background playback (`D20`)**:
+  - Replaced raw `startForegroundService()` with official Media3 `MediaController` + `SessionToken`
+    binding, registered `MediaButtonReceiver`, added `EXTRA_OPEN_PLAYER` notification deep-link,
+    live background service badge + `backgroundPlayback` / `pauseOnUnplug` toggles in **Config**,
+    and adaptive 250 ms → 5 s progress cadence when minimized or screen-off.
+
 ## 0.1 (2026-12-29)
 
 - Bumped version to `0.1` (`versionCode = 2`).

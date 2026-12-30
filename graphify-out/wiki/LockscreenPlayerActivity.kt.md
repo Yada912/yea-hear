@@ -1,45 +1,60 @@
 # LockscreenPlayerActivity.kt
 
-> 13 nodes · cohesion 0.15
+> 36 nodes · cohesion 0.09
 
 ## Key Concepts
 
-- **LockscreenPlayerActivity.kt** (49 connections) — `app/src/main/kotlin/io/github/yada912/yeahear/ui/LockscreenPlayerActivity.kt`
-- **arrangement** (8 connections)
-- **dp** (7 connections)
-- **box** (4 connections)
+- **LockscreenPlayerActivity.kt** (52 connections) — `app/src/main/kotlin/io/github/yada912/yeahear/ui/LockscreenPlayerActivity.kt`
+- **MainActivity.kt** (47 connections) — `app/src/main/kotlin/io/github/yada912/yeahear/MainActivity.kt`
+- **YtMusicLoginActivity.kt** (32 connections) — `app/src/main/kotlin/io/github/yada912/yeahear/ui/YtMusicLoginActivity.kt`
+- **YeaHearRoot()** (14 connections) — `app/src/main/kotlin/io/github/yada912/yeahear/MainActivity.kt`
+- **alignment** (10 connections)
+- **arrangement** (10 connections)
+- **collectasstatewithlifecycle** (9 connections)
+- **column** (9 connections)
+- **fillmaxwidth** (9 connections)
+- **mutablestateof** (9 connections)
+- **setvalue** (9 connections)
+- **dp** (8 connections)
+- **horizontalscroll** (6 connections)
+- **clip** (5 connections)
+- **height** (4 connections)
+- **launchedeffect** (4 connections)
+- **alpha** (3 connections)
 - **UnstableApi** (3 connections)
-- **circleshape** (3 connections)
-- **alpha** (2 connections)
+- **modifier** (3 connections)
+- **setcontent** (3 connections)
 - **Composable** (2 connections)
-- **modifier** (2 connections)
-- **date** (1 connections)
-- **intoffset** (1 connections)
-- **simpledateformat** (1 connections)
-- **windowmanager** (1 connections)
+- **Composable** (2 connections)
+- **cornerradius** (2 connections)
+- **navigationbarspadding** (2 connections)
+- **statusbarspadding** (2 connections)
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
-- [Components.kt](Components.kt.md) (10 shared connections)
-- [MainActivity.kt](MainActivity.kt.md) (9 shared connections)
-- [NowPlayingScreen.kt](NowPlayingScreen.kt.md) (8 shared connections)
-- [SyncScreen.kt](SyncScreen.kt.md) (7 shared connections)
-- [EqualizerScreen.kt](EqualizerScreen.kt.md) (5 shared connections)
-- [SearchQueueScreen.kt](SearchQueueScreen.kt.md) (5 shared connections)
-- [SettingsScreen.kt](SettingsScreen.kt.md) (5 shared connections)
-- [PlayerConfig](PlayerConfig.md) (3 shared connections)
-- [0.0.5 (2026-12-29)](0.0.5_2026-12-29.md) (3 shared connections)
-- [YeaHearSystem.kt](YeaHearSystem.kt.md) (2 shared connections)
-- [YeaHearSystem](YeaHearSystem.md) (2 shared connections)
-- [StereoEqChain](StereoEqChain.md) (1 shared connections)
+- [EqualizerScreen.kt](EqualizerScreen.kt.md) (36 shared connections)
+- [Components.kt](Components.kt.md) (19 shared connections)
+- [SearchQueueScreen.kt](SearchQueueScreen.kt.md) (19 shared connections)
+- [NowPlayingScreen.kt](NowPlayingScreen.kt.md) (16 shared connections)
+- [HomeFeedScreen.kt](HomeFeedScreen.kt.md) (15 shared connections)
+- [SettingsScreen.kt](SettingsScreen.kt.md) (13 shared connections)
+- [MainActivity](MainActivity.md) (8 shared connections)
+- [YtMusicLoginActivity](YtMusicLoginActivity.md) (8 shared connections)
+- [Theme.kt](Theme.kt.md) (5 shared connections)
+- [YeaHearSystem.kt](YeaHearSystem.kt.md) (4 shared connections)
+- [Modules](Modules.md) (3 shared connections)
+- [YeaHearSystem](YeaHearSystem.md) (3 shared connections)
 
 ## Source Files
 
+- `app/src/main/kotlin/io/github/yada912/yeahear/MainActivity.kt`
 - `app/src/main/kotlin/io/github/yada912/yeahear/ui/LockscreenPlayerActivity.kt`
+- `app/src/main/kotlin/io/github/yada912/yeahear/ui/YtMusicLoginActivity.kt`
 
 ## Audit Trail
 
-- EXTRACTED: 72 (100%)
+- EXTRACTED: 212 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

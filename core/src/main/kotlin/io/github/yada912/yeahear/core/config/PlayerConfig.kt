@@ -90,6 +90,7 @@ data class LockscreenConfig(
     val expandedOledEnabled: Boolean = true,
     val showQuickEqPresets: Boolean = true,
     val showClock: Boolean = true,
+    val showLyrics: Boolean = true,
     val oledBurnInShift: Boolean = true,
     val dimAlpha: Float = 0.85f,
 )
@@ -98,6 +99,7 @@ data class LockscreenConfig(
 data class BehaviorConfig(
     val haptics: Boolean = true,
     val autoRecallDeviceEq: Boolean = true,
+    val backgroundPlayback: Boolean = true,
     val pauseOnUnplug: Boolean = true,
     /** opus | aac */
     val preferredCodec: String = "opus",

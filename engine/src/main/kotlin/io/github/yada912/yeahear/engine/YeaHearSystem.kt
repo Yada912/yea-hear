@@ -1,8 +1,8 @@
 package io.github.yada912.yeahear.engine
 
 import android.app.ActivityManager
+import android.content.ComponentName
 import android.content.Context
-import android.content.Intent
 import android.media.MediaCodecList
 import android.net.Uri
 import android.os.Build
@@ -12,6 +12,9 @@ import androidx.media3.common.MediaMetadata
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.PlaybackParameters
 import androidx.media3.common.util.UnstableApi
+import androidx.media3.session.MediaController
+import androidx.media3.session.SessionToken
+import com.google.common.util.concurrent.ListenableFuture
 import io.github.yada912.yeahear.core.audio.EqChannel
 import io.github.yada912.yeahear.core.audio.StereoEqChain
 import io.github.yada912.yeahear.core.audio.StereoEqProfile
@@ -22,6 +25,7 @@ import io.github.yada912.yeahear.core.device.AudioOutputDescriptor
 import io.github.yada912.yeahear.core.device.DeviceAudioProfile
 import io.github.yada912.yeahear.core.device.OutputProfileManager
 import io.github.yada912.yeahear.core.device.OutputProfileStoreData
+import io.github.yada912.yeahear.core.lyrics.LyricsDocument
 import io.github.yada912.yeahear.core.playback.NavigationOutcome
 import io.github.yada912.yeahear.core.playback.QueueEngine
 import io.github.yada912.yeahear.core.playback.QueueSnapshot
@@ -31,11 +35,22 @@ import io.github.yada912.yeahear.core.playback.Track
 import io.github.yada912.yeahear.core.sync.DriftAction
 import io.github.yada912.yeahear.core.sync.SyncRole
 import io.github.yada912.yeahear.core.youtube.InnerTubeModels
+import io.github.yada912.yeahear.core.youtube.LikeStatus
 import io.github.yada912.yeahear.core.youtube.SearchResultItem
+import io.github.yada912.yeahear.core.youtube.YtBrowsePage
+import io.github.yada912.yeahear.core.youtube.YtChip
+import io.github.yada912.yeahear.core.youtube.YtItemKind
+import io.github.yada912.yeahear.core.youtube.YtMusicAccount
+import io.github.yada912.yeahear.core.youtube.YtMusicAuth
+import io.github.yada912.yeahear.core.youtube.YtMusicBrowse
+import io.github.yada912.yeahear.core.youtube.YtMusicItem
+import io.github.yada912.yeahear.core.youtube.YtUserPlaylist
+import io.github.yada912.yeahear.core.youtube.YtWatchNext
 import io.github.yada912.yeahear.engine.artwork.ArtworkLoader
 import io.github.yada912.yeahear.engine.audio.TestToneGenerator
 import io.github.yada912.yeahear.engine.device.AudioOutputMonitor
 import io.github.yada912.yeahear.engine.device.OutputRouteState
+import io.github.yada912.yeahear.engine.lyrics.LyricsClient
 import io.github.yada912.yeahear.engine.playback.PlaybackEngineHolder
 import io.github.yada912.yeahear.engine.playback.YeaHearPlaybackService
 import io.github.yada912.yeahear.engine.store.AtomicJsonStore
@@ -43,6 +58,7 @@ import io.github.yada912.yeahear.engine.sync.SyncCommandListener
 import io.github.yada912.yeahear.engine.sync.SyncEngine
 import io.github.yada912.yeahear.engine.sync.SyncState
 import io.github.yada912.yeahear.engine.youtube.InnerTubeClient
+import io.github.yada912.yeahear.engine.youtube.YtMusicClient
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -80,9 +96,50 @@ class YeaHearSystem(context: Context) {
     private val configStore = AtomicJsonStore(File(appContext.filesDir, "ui_config.json"))
     private val profileStoreFile = AtomicJsonStore(File(appContext.filesDir, "device_profiles.json"))
     private val queueStoreFile = AtomicJsonStore(File(appContext.filesDir, "queue_state.json"))
+    private val accountStoreFile = AtomicJsonStore(File(appContext.filesDir, "ytm_account.json"))
     private val profileJson = Json { ignoreUnknownKeys = true; prettyPrint = true; encodeDefaults = true }
 
     val artworkLoader = ArtworkLoader()
+    private val ytMusicClient = YtMusicClient()
+    private val lyricsClient = LyricsClient()
+
+    private val _account = MutableStateFlow(loadAccount())
+    val account: StateFlow<YtMusicAccount?> = _account.asStateFlow()
+
+    private val _homePage = MutableStateFlow<YtBrowsePage?>(null)
+    val homePage: StateFlow<YtBrowsePage?> = _homePage.asStateFlow()
+
+    private val _explorePage = MutableStateFlow<YtBrowsePage?>(null)
+    val explorePage: StateFlow<YtBrowsePage?> = _explorePage.asStateFlow()
+
+    private val _libraryPage = MutableStateFlow<YtBrowsePage?>(null)
+    val libraryPage: StateFlow<YtBrowsePage?> = _libraryPage.asStateFlow()
+
+    private val _detailPage = MutableStateFlow<YtBrowsePage?>(null)
+    val detailPage: StateFlow<YtBrowsePage?> = _detailPage.asStateFlow()
+
+    private val _browseLoading = MutableStateFlow(false)
+    val browseLoading: StateFlow<Boolean> = _browseLoading.asStateFlow()
+
+    private val _watchNext = MutableStateFlow<YtWatchNext?>(null)
+    val watchNext: StateFlow<YtWatchNext?> = _watchNext.asStateFlow()
+
+    private val _relatedPage = MutableStateFlow<YtBrowsePage?>(null)
+    val relatedPage: StateFlow<YtBrowsePage?> = _relatedPage.asStateFlow()
+
+    private val _lyrics = MutableStateFlow<LyricsDocument?>(null)
+    val lyrics: StateFlow<LyricsDocument?> = _lyrics.asStateFlow()
+
+    private val _lyricsLoading = MutableStateFlow(false)
+    val lyricsLoading: StateFlow<Boolean> = _lyricsLoading.asStateFlow()
+
+    private val _userPlaylists = MutableStateFlow<List<YtUserPlaylist>>(emptyList())
+    val userPlaylists: StateFlow<List<YtUserPlaylist>> = _userPlaylists.asStateFlow()
+
+    private val _currentLikeStatus = MutableStateFlow(LikeStatus.INDIFFERENT)
+    val currentLikeStatus: StateFlow<LikeStatus> = _currentLikeStatus.asStateFlow()
+
+    private var activePlaylistId: String? = null
 
     private val _config = MutableStateFlow(loadConfig())
     val config: StateFlow<PlayerConfig> = _config.asStateFlow()
@@ -194,12 +251,22 @@ class YeaHearSystem(context: Context) {
     private var lastOutputKey: String? = null
     private var retryingStreamRefresh = false
 
+    private val _serviceActive = MutableStateFlow(false)
+    val serviceActive: StateFlow<Boolean> = _serviceActive.asStateFlow()
+
+    private var controllerFuture: ListenableFuture<MediaController>? = null
+    private var mediaController: MediaController? = null
+    private var uiForegroundCount = 0
+
     init {
         restoreQueueSnapshot()
         outputMonitor.start()
         observeOutputChanges()
         wirePlayerCallbacks()
         startProgressLoop()
+        if (queueEngine.state.items.isNotEmpty()) {
+            ensureServiceStarted()
+        }
     }
 
     private fun observeOutputChanges() {
@@ -271,18 +338,35 @@ class YeaHearSystem(context: Context) {
         PlaybackEngineHolder.hasQueueItems = {
             queueEngine.state.items.isNotEmpty()
         }
+
+        PlaybackEngineHolder.backgroundPlaybackEnabled = {
+            _config.value.behavior.backgroundPlayback
+        }
+
+        PlaybackEngineHolder.pauseOnUnplugEnabled = {
+            _config.value.behavior.pauseOnUnplug
+        }
+
+        PlaybackEngineHolder.onSessionServiceStateChanged = { active ->
+            _serviceActive.value = active
+        }
+    }
+
+    fun onUiForegroundChanged(visible: Boolean) {
+        uiForegroundCount = (uiForegroundCount + if (visible) 1 else -1).coerceAtLeast(0)
     }
 
     private fun startProgressLoop() {
         scope.launch {
             while (isActive) {
                 val p = PlaybackEngineHolder.player
+                val isPlaying = p?.isPlaying == true
                 if (p != null) {
                     val pos = p.currentPosition.coerceAtLeast(0L)
                     val dur = p.duration.takeIf { it > 0L } ?: _playback.value.currentTrack?.durationMs ?: 0L
                     _playback.update {
                         it.copy(
-                            isPlaying = p.isPlaying,
+                            isPlaying = isPlaying,
                             isBuffering = p.playbackState == androidx.media3.common.Player.STATE_BUFFERING,
                             positionMs = pos,
                             durationMs = dur,
@@ -297,15 +381,39 @@ class YeaHearSystem(context: Context) {
                         refreshTrackStream(track, resumeAtMs = pos)
                     }
                 }
-                delay(250L)
+                // Adaptive cadence: 250 ms while UI visible for smooth lyrics/scrubber,
+                // 5 s while minimized/screen-off to minimize CPU wakeups while tracking URL expiry.
+                val cadenceMs = when {
+                    isPlaying && uiForegroundCount > 0 -> 250L
+                    isPlaying -> 5_000L
+                    else -> 1_500L
+                }
+                delay(cadenceMs)
             }
         }
     }
 
+    /**
+     * Binds [YeaHearPlaybackService] via Media3 [MediaController] so Android registers the
+     * [androidx.media3.session.MediaSession] and promotes to a foreground `mediaPlayback` service
+     * automatically as soon as playback starts (avoiding ForegroundServiceDidNotStartInTimeException).
+     */
     fun ensureServiceStarted() {
-        val intent = Intent(appContext, YeaHearPlaybackService::class.java)
-        runCatching { appContext.startForegroundService(intent) }
-            .onFailure { runCatching { appContext.startService(intent) } }
+        if (mediaController != null || controllerFuture != null) return
+        val token = SessionToken(appContext, ComponentName(appContext, YeaHearPlaybackService::class.java))
+        val future = MediaController.Builder(appContext, token).buildAsync()
+        controllerFuture = future
+        future.addListener(
+            {
+                runCatching {
+                    mediaController = future.get()
+                    _serviceActive.value = true
+                }.onFailure {
+                    controllerFuture = null
+                }
+            },
+            appContext.mainExecutor,
+        )
     }
 
     fun setSpectrumEnabled(enabled: Boolean) {
@@ -509,7 +617,11 @@ class YeaHearSystem(context: Context) {
         }
 
         scope.launch {
-            val resolved = innerTube.resolveAudioStream(track.id, _config.value.behavior.preferredCodec)
+            val resolved = innerTube.resolveAudioStream(
+                videoId = track.id,
+                preferredCodec = _config.value.behavior.preferredCodec,
+                cookie = _account.value?.cookie,
+            )
             resolved.fold(
                 onSuccess = { stream ->
                     val updated = track.copy(
@@ -537,7 +649,11 @@ class YeaHearSystem(context: Context) {
 
     private fun refreshTrackStream(track: Track, resumeAtMs: Long) {
         scope.launch {
-            val resolved = innerTube.resolveAudioStream(track.id, _config.value.behavior.preferredCodec)
+            val resolved = innerTube.resolveAudioStream(
+                videoId = track.id,
+                preferredCodec = _config.value.behavior.preferredCodec,
+                cookie = _account.value?.cookie,
+            )
             retryingStreamRefresh = false
             resolved.onSuccess { stream ->
                 val updated = track.copy(
@@ -571,6 +687,14 @@ class YeaHearSystem(context: Context) {
             .build()
 
         _playback.update { it.copy(currentTrack = track, durationMs = track.durationMs) }
+        if (!track.isLocalAsset) {
+            fetchTrackContextAndLyrics(track)
+        } else {
+            _watchNext.value = null
+            _relatedPage.value = null
+            _currentLikeStatus.value = LikeStatus.INDIFFERENT
+            _lyrics.value = null
+        }
         if (syncEngine.state.value.role == SyncRole.HOST && autoPlay) {
             val targetEpoch = syncEngine.broadcastPlayAtEpoch(track, startPositionMs)
             val waitMs = (targetEpoch - syncEngine.hostNowEpochMs()).coerceAtLeast(0L)
@@ -661,6 +785,299 @@ class YeaHearSystem(context: Context) {
         syncEngine.broadcastPlayAtEpoch(track, _playback.value.positionMs)
     }
 
+    // --- YouTube Music Account, Scenes, Interactions & Lyrics ---
+
+    fun saveAccountSession(cookie: String, visitorData: String = "", authUser: String = "0") {
+        if (!YtMusicAuth.isValidSession(cookie)) {
+            showMessage("Sign-in cookie missing SAPISID")
+            return
+        }
+        val initial = YtMusicAccount(
+            cookie = cookie.trim(),
+            visitorData = visitorData.trim(),
+            authUser = authUser.trim().ifBlank { "0" },
+        )
+        _account.value = initial
+        saveAccount(initial)
+        scope.launch {
+            ytMusicClient.fetchAccountProfile(initial).onSuccess { profile ->
+                if (profile != null) {
+                    val enriched = initial.copy(
+                        accountName = profile.name,
+                        accountHandle = profile.handle,
+                        avatarUrl = profile.avatarUrl,
+                    )
+                    _account.value = enriched
+                    saveAccount(enriched)
+                    showMessage("Linked YouTube Music as ${profile.name}")
+                } else {
+                    showMessage("YouTube Music session saved")
+                }
+            }.onFailure {
+                showMessage("Session saved (profile lookup failed)")
+            }
+            loadHome()
+            refreshUserPlaylists()
+        }
+    }
+
+    fun signOutAccount() {
+        _account.value = null
+        File(appContext.filesDir, "ytm_account.json").delete()
+        _libraryPage.value = null
+        _userPlaylists.value = emptyList()
+        _currentLikeStatus.value = LikeStatus.INDIFFERENT
+        showMessage("Signed out of YouTube Music")
+    }
+
+    fun loadHome(chip: YtChip? = null) {
+        scope.launch {
+            _browseLoading.value = true
+            val res = ytMusicClient.browse(
+                browseId = chip?.browseId ?: YtMusicBrowse.BROWSE_HOME,
+                params = chip?.params,
+                account = _account.value,
+            )
+            _browseLoading.value = false
+            res.onSuccess { _homePage.value = it }
+                .onFailure { showMessage("Home failed: ${it.message}") }
+        }
+    }
+
+    fun loadExplore() {
+        scope.launch {
+            _browseLoading.value = true
+            val res = ytMusicClient.browse(YtMusicBrowse.BROWSE_EXPLORE, account = _account.value)
+            _browseLoading.value = false
+            res.onSuccess { _explorePage.value = it }
+                .onFailure { showMessage("Explore failed: ${it.message}") }
+        }
+    }
+
+    fun loadLibrary(browseId: String = YtMusicBrowse.BROWSE_LIBRARY_PLAYLISTS) {
+        val acc = _account.value
+        if (acc == null) {
+            _libraryPage.value = null
+            return
+        }
+        scope.launch {
+            _browseLoading.value = true
+            val res = ytMusicClient.browse(browseId, account = acc)
+            _browseLoading.value = false
+            res.onSuccess { page ->
+                _libraryPage.value = page
+                if (browseId == YtMusicBrowse.BROWSE_LIBRARY_PLAYLISTS) {
+                    _userPlaylists.value = YtMusicBrowse.parseUserPlaylists(page)
+                }
+            }.onFailure { showMessage("Library failed: ${it.message}") }
+        }
+    }
+
+    fun openBrowseItem(item: YtMusicItem) {
+        val vid = item.videoId
+        if (!vid.isNullOrBlank() && (item.kind == YtItemKind.SONG || item.kind == YtItemKind.VIDEO || item.browseId == null)) {
+            activePlaylistId = item.playlistId
+            val track = item.toTrack()
+            _queue.value = queueEngine.setQueue(listOf(track) + queueEngine.state.items.filterNot { it.id == track.id }, 0)
+            saveQueueSnapshot()
+            playTrack(track)
+            return
+        }
+        val bId = item.browseId ?: item.playlistId?.let { "VL$it" } ?: return
+        scope.launch {
+            _browseLoading.value = true
+            val res = ytMusicClient.browse(bId, account = _account.value)
+            _browseLoading.value = false
+            res.onSuccess { _detailPage.value = it }
+                .onFailure { showMessage("Could not open ${item.title}: ${it.message}") }
+        }
+    }
+
+    fun closeDetailPage() {
+        _detailPage.value = null
+    }
+
+    fun playShelfTracks(
+        items: List<YtMusicItem>,
+        startIndex: Int = 0,
+        playlistId: String? = null,
+        shuffle: Boolean = false,
+    ) {
+        val playable = items.filter { !it.videoId.isNullOrBlank() }
+        if (playable.isEmpty()) return
+        activePlaylistId = playlistId ?: playable.firstOrNull()?.playlistId
+        val tracks = playable.map { it.toTrack() }
+        val idx = startIndex.coerceIn(0, tracks.lastIndex)
+        if (shuffle && !queueEngine.state.shuffle) {
+            queueEngine.toggleShuffle()
+        }
+        _queue.value = queueEngine.setQueue(tracks, idx)
+        saveQueueSnapshot()
+        queueEngine.state.currentTrack?.let { playTrack(it) }
+    }
+
+    fun enqueueYtItem(item: YtMusicItem, playNext: Boolean = false) {
+        if (item.videoId.isNullOrBlank()) return
+        val track = item.toTrack()
+        _queue.value = if (playNext) queueEngine.playNext(track) else queueEngine.enqueue(track)
+        saveQueueSnapshot()
+        showMessage(if (playNext) "Playing next: ${item.title}" else "Queued: ${item.title}")
+    }
+
+    fun startRadioMix() {
+        val track = _playback.value.currentTrack ?: return
+        if (track.isLocalAsset) return
+        val radioPlaylist = "RDAMVM${track.id}"
+        activePlaylistId = radioPlaylist
+        scope.launch {
+            val res = ytMusicClient.watchNext(track.id, playlistId = radioPlaylist, account = _account.value)
+            res.onSuccess { next ->
+                _watchNext.value = next
+                if (next.tracks.isNotEmpty()) {
+                    val existingCurrent = track
+                    val queueTracks = listOf(existingCurrent) + next.tracks.filterNot { it.videoId == track.id }.map { it.toTrack() }
+                    _queue.value = queueEngine.setQueue(queueTracks, 0)
+                    saveQueueSnapshot()
+                    showMessage("Started ${next.playingFromTitle.ifBlank { "Radio Mix" }}")
+                }
+            }.onFailure { showMessage("Mix failed: ${it.message}") }
+        }
+    }
+
+    fun applyAutomixChip(chip: YtChip) {
+        val track = _playback.value.currentTrack ?: return
+        if (track.isLocalAsset) return
+        scope.launch {
+            val res = ytMusicClient.watchNext(
+                videoId = track.id,
+                playlistId = _watchNext.value?.playlistId ?: activePlaylistId,
+                params = chip.params,
+                account = _account.value,
+            )
+            res.onSuccess { next ->
+                _watchNext.value = next
+                if (next.tracks.isNotEmpty()) {
+                    val queueTracks = listOf(track) + next.tracks.filterNot { it.videoId == track.id }.map { it.toTrack() }
+                    _queue.value = queueEngine.setQueue(queueTracks, 0)
+                    saveQueueSnapshot()
+                }
+            }.onFailure { showMessage("Filter failed: ${it.message}") }
+        }
+    }
+
+    fun loadRelatedTab() {
+        val relId = _watchNext.value?.relatedBrowseId ?: return
+        scope.launch {
+            val res = ytMusicClient.browse(relId, account = _account.value)
+            res.onSuccess { _relatedPage.value = it }
+                .onFailure { showMessage("Related failed: ${it.message}") }
+        }
+    }
+
+    fun toggleLike() {
+        val acc = _account.value ?: run {
+            showMessage("Sign in to YouTube Music to like tracks")
+            return
+        }
+        val track = _playback.value.currentTrack ?: return
+        if (track.isLocalAsset) return
+        val next = if (_currentLikeStatus.value == LikeStatus.LIKE) LikeStatus.INDIFFERENT else LikeStatus.LIKE
+        _currentLikeStatus.value = next
+        scope.launch {
+            ytMusicClient.setLikeStatus(track.id, next, acc)
+                .onSuccess { showMessage(if (next == LikeStatus.LIKE) "Liked ${track.title}" else "Removed like") }
+                .onFailure { err ->
+                    _currentLikeStatus.value = LikeStatus.INDIFFERENT
+                    showMessage("Like failed: ${err.message}")
+                }
+        }
+    }
+
+    fun toggleDislike() {
+        val acc = _account.value ?: run {
+            showMessage("Sign in to YouTube Music to rate tracks")
+            return
+        }
+        val track = _playback.value.currentTrack ?: return
+        if (track.isLocalAsset) return
+        val next = if (_currentLikeStatus.value == LikeStatus.DISLIKE) LikeStatus.INDIFFERENT else LikeStatus.DISLIKE
+        _currentLikeStatus.value = next
+        scope.launch {
+            ytMusicClient.setLikeStatus(track.id, next, acc)
+                .onSuccess { showMessage(if (next == LikeStatus.DISLIKE) "Disliked ${track.title}" else "Removed dislike") }
+                .onFailure { err ->
+                    _currentLikeStatus.value = LikeStatus.INDIFFERENT
+                    showMessage("Rating failed: ${err.message}")
+                }
+        }
+    }
+
+    fun refreshUserPlaylists() {
+        val acc = _account.value ?: return
+        scope.launch {
+            ytMusicClient.browse(YtMusicBrowse.BROWSE_LIBRARY_PLAYLISTS, account = acc)
+                .onSuccess { page -> _userPlaylists.value = YtMusicBrowse.parseUserPlaylists(page) }
+        }
+    }
+
+    fun addTrackToPlaylist(playlistId: String, videoId: String) {
+        val acc = _account.value ?: run {
+            showMessage("Sign in to YouTube Music first")
+            return
+        }
+        scope.launch {
+            ytMusicClient.addToPlaylist(playlistId, listOf(videoId), acc)
+                .onSuccess { showMessage("Added to playlist") }
+                .onFailure { showMessage("Add failed: ${it.message}") }
+        }
+    }
+
+    fun saveQueueAsPlaylist(title: String) {
+        val acc = _account.value ?: run {
+            showMessage("Sign in to YouTube Music first")
+            return
+        }
+        val clean = title.trim()
+        if (clean.isEmpty()) return
+        val videoIds = queueEngine.state.items.filterNot { it.isLocalAsset }.map { it.id }
+        if (videoIds.isEmpty()) {
+            showMessage("No YouTube tracks in queue to save")
+            return
+        }
+        scope.launch {
+            ytMusicClient.createPlaylist(clean, videoIds, acc)
+                .onSuccess {
+                    showMessage("Saved playlist '$clean' (${videoIds.size} tracks)")
+                    refreshUserPlaylists()
+                }
+                .onFailure { showMessage("Save playlist failed: ${it.message}") }
+        }
+    }
+
+    private fun fetchTrackContextAndLyrics(track: Track) {
+        _relatedPage.value = null
+        _lyrics.value = null
+        _lyricsLoading.value = true
+        scope.launch {
+            val nextRes = ytMusicClient.watchNext(track.id, playlistId = activePlaylistId, account = _account.value)
+            val next = nextRes.getOrNull()
+            if (_playback.value.currentTrack?.id == track.id && next != null) {
+                _watchNext.value = next
+                _currentLikeStatus.value = next.currentLikeStatus
+            }
+            val doc = lyricsClient.resolveLyrics(
+                track = track,
+                ytLyricsBrowseId = next?.lyricsBrowseId,
+                account = _account.value,
+                ytClient = ytMusicClient,
+            )
+            if (_playback.value.currentTrack?.id == track.id) {
+                _lyrics.value = doc
+                _lyricsLoading.value = false
+            }
+        }
+    }
+
     // --- Config ---
 
     fun updateConfig(transform: (PlayerConfig) -> PlayerConfig) {
@@ -719,6 +1136,19 @@ class YeaHearSystem(context: Context) {
         outputMonitor.stop()
         syncEngine.release()
         artworkLoader.clear()
+        lyricsClient.clear()
+        controllerFuture?.let { MediaController.releaseFuture(it) }
+        controllerFuture = null
+        mediaController = null
+    }
+
+    private fun loadAccount(): YtMusicAccount? =
+        accountStoreFile.read()?.let { raw ->
+            runCatching { profileJson.decodeFromString<YtMusicAccount>(raw) }.getOrNull()
+        }?.takeIf { YtMusicAuth.isValidSession(it.cookie) }
+
+    private fun saveAccount(account: YtMusicAccount) {
+        accountStoreFile.write(profileJson.encodeToString(account))
     }
 
     private fun restoreQueueSnapshot() {
@@ -747,6 +1177,7 @@ class YeaHearSystem(context: Context) {
 
     private fun saveConfig(next: PlayerConfig) {
         _config.value = next
+        PlaybackEngineHolder.applyBecomingNoisy(next.behavior.pauseOnUnplug)
         configStore.write(PlayerConfigCodec.encode(next))
     }
 
@@ -766,5 +1197,14 @@ class YeaHearSystem(context: Context) {
         durationMs = durationMs,
         artworkUrl = artworkUrl,
         sourceUrl = "https://youtu.be/$videoId",
+    )
+
+    private fun YtMusicItem.toTrack() = Track(
+        id = videoId ?: id,
+        title = title,
+        artist = subtitle.ifBlank { "YouTube Music" },
+        durationMs = durationMs,
+        artworkUrl = artworkUrl,
+        sourceUrl = "https://music.youtube.com/watch?v=${videoId ?: id}",
     )
 }

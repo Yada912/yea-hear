@@ -27,6 +27,7 @@ class InnerTubeClient {
     suspend fun resolveAudioStream(
         videoId: String,
         preferredCodec: String = "opus",
+        cookie: String? = null,
     ): Result<ResolvedAudioStream> = withContext(Dispatchers.IO) {
         val cleanId = InnerTubeModels.extractVideoId(videoId)
             ?: return@withContext Result.failure(IllegalArgumentException("Invalid YouTube video ID"))
@@ -41,7 +42,8 @@ class InnerTubeClient {
         for (profile in profiles) {
             val attempt = runCatching {
                 val body = InnerTubeModels.buildPlayerBody(cleanId, profile)
-                val response = postJson(InnerTubeModels.PLAYER_ENDPOINT, body, profile)
+                val sendCookie = if (profile == InnerTubeClientProfile.ANDROID_MUSIC) cookie else null
+                val response = postJson(InnerTubeModels.PLAYER_ENDPOINT, body, profile, sendCookie)
                 InnerTubeModels.parsePlayerAudioStream(response, preferredCodec, profile)
                     ?: run {
                         val reason = InnerTubeModels.parsePlayabilityError(response)
@@ -55,7 +57,12 @@ class InnerTubeClient {
         Result.failure(lastError ?: IOException("Unable to resolve YouTube audio stream"))
     }
 
-    private fun postJson(endpoint: String, body: String, profile: InnerTubeClientProfile): String {
+    private fun postJson(
+        endpoint: String,
+        body: String,
+        profile: InnerTubeClientProfile,
+        cookie: String? = null,
+    ): String {
         val conn = (URL(endpoint).openConnection() as HttpURLConnection).apply {
             requestMethod = "POST"
             connectTimeout = CONNECT_TIMEOUT_MS
@@ -66,6 +73,9 @@ class InnerTubeClient {
             setRequestProperty("X-YouTube-Client-Name", profile.clientNameHeaderId)
             setRequestProperty("X-YouTube-Client-Version", profile.clientVersion)
             setRequestProperty("Origin", "https://www.youtube.com")
+            if (!cookie.isNullOrBlank()) {
+                setRequestProperty("Cookie", cookie)
+            }
         }
         return try {
             conn.outputStream.use { it.write(body.encodeToByteArray()) }

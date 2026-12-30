@@ -19,9 +19,9 @@
 - D7 Modular `ui_config.json` combining `de-cam` schema with RonDesignLab cues `EXTRACTED`
 
 ### imports
-- [SettingsScreen.kt](SettingsScreen.kt.md) `EXTRACTED`
 - [YeaHearSystem.kt](YeaHearSystem.kt.md) `EXTRACTED`
-- Theme.kt `EXTRACTED`
+- [SettingsScreen.kt](SettingsScreen.kt.md) `EXTRACTED`
+- [Theme.kt](Theme.kt.md) `EXTRACTED`
 - PlayerConfigTest.kt `EXTRACTED`
 
 ### references
@@ -35,9 +35,9 @@
 - YeaHearTheme() `EXTRACTED`
 - ConfigValidation `EXTRACTED`
 - LayoutConfig `EXTRACTED`
+- .saveConfig() `EXTRACTED`
 - ThemeConfig `EXTRACTED`
 - .encode() `EXTRACTED`
-- .saveConfig() `EXTRACTED`
 - TypographyConfig `EXTRACTED`
 - GeometryConfig `EXTRACTED`
 - LockscreenConfig `EXTRACTED`

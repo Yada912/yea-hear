@@ -57,3 +57,17 @@ Affects D7.
 import/export, single-stroke geometric icons, copyable phone audit JSON, PolyForm Noncommercial 1.0.0
 with `NOTICE`, honest `STATUS.md` tracking emulator vs. phone proof, and `graphify-out/` graph.
 Affects D7, D9, D10, D14.
+
+## R9 YouTube Music InnerTube `WEB_REMIX` endpoints & `SAPISIDHASH` auth
+YouTube Music's web client uses `WEB_REMIX` (`X-YouTube-Client-Name: 67`) against
+`https://music.youtube.com/youtubei/v1/` (`browse` with `FEmusic_home`, `FEmusic_explore`,
+`FEmusic_liked_playlists`, `FEmusic_liked_videos`, `FEmusic_history`; `next` for Up Next, automix
+chips, `MPLYt*` lyrics, and `MPTRt*` related tabs; `account/account_menu`, `like/*`,
+`playlist/create`, `browse/edit_playlist`). Authenticated requests require `Cookie` plus
+`Authorization: SAPISIDHASH <epoch>_<sha1(epoch + " " + sapisid + " " + origin)>`. Affects D18.
+
+## R10 LRCLIB open synced lyrics API
+[LRCLIB](https://lrclib.net/docs) serves anonymous, key-free synced LRC (`syncedLyrics`) and plain
+lyrics (`plainLyrics`) via `GET /api/get` (duration-matched) and `GET /api/search`, requiring only a
+descriptive `User-Agent` header. Combining LRCLIB with YouTube Music's `MPLYt*` browse fallback
+yields broad synced coverage with zero paid API dependency. Affects D19.

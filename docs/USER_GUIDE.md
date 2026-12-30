@@ -34,6 +34,19 @@
 3. The host can press **Sync Play Now**, **Push My EQ All**, or adjust each peer's volume, L/R
    balance, and EQ preset independently.
 
+## YouTube Music Account & Synced Lyrics
+
+1. Open **Home** and tap **Sign In** (or open **Config → YouTube Music Account** for WebView sign-in
+   or manual cookie paste). Your cookie stays strictly on your phone in `ytm_account.json`.
+2. Browse **Home** (mood chips, Listen again, Song mixes), **Explore**, and **Library**
+   (Playlists, Liked, History, Albums, Artists), or tap **Save** / **Like** / **Dislike** / **Mix**
+   directly from **Play**.
+3. On **Play**, switch between **CONTROLS**, **UP NEXT** (with automix filter chips and **Save**
+   queue to playlist), **LYRICS** (Spotify-style synced lines — tap any line to seek), and
+   **RELATED**.
+4. On the expanded OLED lockscreen, tap the **Lyrics** pill (or toggle **Show lyrics on OLED
+   lockscreen** in **Config**) to show or hide the minimal 3-line synced focus block.
+
 ## Customizing the UI (`ui_config.json`)
 
 - Open **Config** to adjust accent colors, corner radius, outline width, icon stroke, density,

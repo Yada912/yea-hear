@@ -1,6 +1,6 @@
 # YeaHearSystem
 
-> God node · 101 connections · `engine/src/main/kotlin/io/github/yada912/yeahear/engine/YeaHearSystem.kt`
+> God node · 138 connections · `engine/src/main/kotlin/io/github/yada912/yeahear/engine/YeaHearSystem.kt`
 
 **Community:** [YeaHearSystem](YeaHearSystem.md)
 
@@ -9,10 +9,12 @@
 ### calls
 - [SyncEngine](SyncEngine.md) `EXTRACTED`
 - [QueueEngine](QueueEngine.md) `EXTRACTED`
-- AudioOutputMonitor `EXTRACTED`
+- YtMusicClient `EXTRACTED`
+- [AudioOutputMonitor](AudioOutputMonitor.md) `EXTRACTED`
+- [LyricsClient](LyricsClient.md) `EXTRACTED`
 - InnerTubeClient `EXTRACTED`
 - [AtomicJsonStore](AtomicJsonStore.md) `EXTRACTED`
-- ArtworkLoader `EXTRACTED`
+- [ArtworkLoader](ArtworkLoader.md) `EXTRACTED`
 - PlaybackUiState `EXTRACTED`
 
 ### contains
@@ -24,60 +26,61 @@
 - D4 Audio-only Opus-first stream selection and proactive expiry refresh `EXTRACTED`
 
 ### imports
-- [SettingsScreen.kt](SettingsScreen.kt.md) `EXTRACTED`
 - [NowPlayingScreen.kt](NowPlayingScreen.kt.md) `EXTRACTED`
-- [EqualizerScreen.kt](EqualizerScreen.kt.md) `EXTRACTED`
+- [SettingsScreen.kt](SettingsScreen.kt.md) `EXTRACTED`
+- [HomeFeedScreen.kt](HomeFeedScreen.kt.md) `EXTRACTED`
 - [LockscreenPlayerActivity.kt](LockscreenPlayerActivity.kt.md) `EXTRACTED`
+- [EqualizerScreen.kt](EqualizerScreen.kt.md) `EXTRACTED`
 - [SearchQueueScreen.kt](SearchQueueScreen.kt.md) `EXTRACTED`
-- [SyncScreen.kt](SyncScreen.kt.md) `EXTRACTED`
+- SyncScreen.kt `EXTRACTED`
 - PlayerViewModel.kt `EXTRACTED`
 - YeaHearApp.kt `EXTRACTED`
 
 ### method
+- .showMessage() `EXTRACTED`
 - .saveQueueSnapshot() `EXTRACTED`
 - .playTrack() `EXTRACTED`
 - .applyEqProfile() `EXTRACTED`
-- .showMessage() `EXTRACTED`
+- .toTrack() `EXTRACTED`
 - .wirePlayerCallbacks() `EXTRACTED`
+- .saveConfig() `EXTRACTED`
+- .saveProfileStore() `EXTRACTED`
 - .seekTo() `EXTRACTED`
 - .refreshTrackStream() `EXTRACTED`
-- .saveProfileStore() `EXTRACTED`
+- .startResolvedPlayback() `EXTRACTED`
+- .openBrowseItem() `EXTRACTED`
+- .playShelfTracks() `EXTRACTED`
+- .release() `EXTRACTED`
 - .skipNext() `EXTRACTED`
+- .toggleShuffle() `EXTRACTED`
 - .setRepeatMode() `EXTRACTED`
 - .addLocalAudioTracks() `EXTRACTED`
 - .playYouTubeItem() `EXTRACTED`
 - .enqueueYouTubeItem() `EXTRACTED`
-- .startResolvedPlayback() `EXTRACTED`
-- .sendPeerEq() `EXTRACTED`
-- .release() `EXTRACTED`
-- .saveConfig() `EXTRACTED`
-- .observeOutputChanges() `EXTRACTED`
-- .togglePlayPause() `EXTRACTED`
-- .skipPrevious() `EXTRACTED`
-- *…and 37 more `method` connection(s) not listed (lowest-degree first to go)*
+- *…and 58 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
 - [PlayerConfig](PlayerConfig.md) `EXTRACTED`
 - [0.0.5 (2026-12-29)](0.0.5_2026-12-29.md) `INFERRED`
-- EqualizerScreen() `EXTRACTED`
 - NowPlayingScreen() `EXTRACTED`
-- QueueState `EXTRACTED`
+- EqualizerScreen() `EXTRACTED`
+- YtMusicAccount `EXTRACTED`
 - SettingsScreen() `EXTRACTED`
+- QueueState `EXTRACTED`
+- [LyricsDocument](LyricsDocument.md) `EXTRACTED`
 - OutputProfileStoreData `EXTRACTED`
+- HomeFeedScreen() `EXTRACTED`
+- LikeStatus `EXTRACTED`
 - SearchQueueScreen() `EXTRACTED`
+- YtBrowsePage `EXTRACTED`
+- RemoteThumb() `EXTRACTED`
+- ExpandedOledLockscreen() `EXTRACTED`
 - SyncScreen() `EXTRACTED`
 - Where things are `INFERRED`
-- ExpandedOledLockscreen() `EXTRACTED`
-- SearchResultItem `EXTRACTED`
-- DeviceAudioProfile `EXTRACTED`
-- SyncState `EXTRACTED`
-- ConfigJsonEditor() `EXTRACTED`
-- YeaHearApp `EXTRACTED`
-- AudioAuditCard() `EXTRACTED`
-- OutputRouteState `EXTRACTED`
-- ArtworkCard() `EXTRACTED`
-- Architecture `INFERRED`
-- *…and 5 more `references` connection(s) not listed (lowest-degree first to go)*
+- DetailPageContent() `EXTRACTED`
+- TrackListRow() `EXTRACTED`
+- ShelfSection() `EXTRACTED`
+- *…and 18 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

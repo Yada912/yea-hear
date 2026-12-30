@@ -1,6 +1,6 @@
 # Modules
 
-> God node · 25 connections · `docs/ARCHITECTURE.md`
+> God node · 33 connections · `docs/ARCHITECTURE.md`
 
 **Community:** [Modules](Modules.md)
 
@@ -15,22 +15,32 @@
 - [QueueEngine](QueueEngine.md) `EXTRACTED`
 - [PlayerConfig](PlayerConfig.md) `EXTRACTED`
 - [StereoEqChain](StereoEqChain.md) `EXTRACTED`
+- NowPlayingScreen() `EXTRACTED`
 - [StereoEqAudioProcessor](StereoEqAudioProcessor.md) `EXTRACTED`
 - [InnerTubeModels](InnerTubeModels.md) `EXTRACTED`
 - EqualizerScreen() `EXTRACTED`
-- NowPlayingScreen() `EXTRACTED`
 - SettingsScreen() `EXTRACTED`
-- AudioOutputMonitor `EXTRACTED`
-- YeaHearPlaybackService `EXTRACTED`
+- [YeaHearPlaybackService](YeaHearPlaybackService.md) `EXTRACTED`
+- [AudioOutputMonitor](AudioOutputMonitor.md) `EXTRACTED`
 - SearchQueueScreen() `EXTRACTED`
+- LockscreenPlayerActivity `EXTRACTED`
 - SyncScreen() `EXTRACTED`
-- ClockSyncFilter `EXTRACTED`
+- [ClockSyncFilter](ClockSyncFilter.md) `EXTRACTED`
 - [AtomicJsonStore](AtomicJsonStore.md) `EXTRACTED`
 - InnerTubeClient `EXTRACTED`
 - OutputKeyResolver `EXTRACTED`
 - OutputProfileManager `EXTRACTED`
-- LockscreenPlayerActivity `EXTRACTED`
 - *…and 4 more `documents` connection(s) not listed (lowest-degree first to go)*
+
+### references
+- [YtMusicBrowse](YtMusicBrowse.md) `INFERRED`
+- YtMusicClient `INFERRED`
+- LrcParser `INFERRED`
+- HomeFeedScreen() `INFERRED`
+- [YtMusicAuth](YtMusicAuth.md) `INFERRED`
+- [LyricsClient](LyricsClient.md) `INFERRED`
+- [YtMusicLoginActivity](YtMusicLoginActivity.md) `INFERRED`
+- [ArtworkLoader](ArtworkLoader.md) `INFERRED`
 
 ---
 

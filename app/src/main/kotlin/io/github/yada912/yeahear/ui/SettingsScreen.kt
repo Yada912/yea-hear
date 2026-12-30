@@ -48,6 +48,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.media3.common.util.UnstableApi
 import io.github.yada912.yeahear.core.config.PlayerConfig
 import io.github.yada912.yeahear.core.config.PlayerConfigCodec
@@ -66,6 +67,9 @@ fun SettingsScreen(system: YeaHearSystem, modifier: Modifier = Modifier) {
     val config = hud.config
     val context = LocalContext.current
     val set = system::updateConfig
+    val account by system.account.collectAsStateWithLifecycle()
+    var showCookiePaste by remember { mutableStateOf(false) }
+    var rawCookie by remember { mutableStateOf("") }
 
     Column(
         modifier
@@ -75,6 +79,46 @@ fun SettingsScreen(system: YeaHearSystem, modifier: Modifier = Modifier) {
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Text("Settings & Modular UI", style = hud.title)
+
+        SettingsSection("YouTube Music Account") {
+            if (account != null) {
+                Text(
+                    text = "Linked: ${account!!.accountName.ifBlank { "Active session" }} ${account!!.accountHandle}".trim(),
+                    style = hud.body,
+                    color = hud.accent,
+                )
+                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Pill("Refresh Feed", icon = "refresh", active = true, onClick = { system.loadHome(); system.refreshUserPlaylists() })
+                    Pill("Sign Out", icon = "close", onClick = system::signOutAccount)
+                }
+            } else {
+                Text("Link your YouTube Music account to unlock personalized Home, Library, Liked Songs, playlists, and radio mixes.", style = hud.label, color = hud.dim)
+                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Pill("Sign In (WebView)", icon = "user", active = true, accentFill = true, onClick = {
+                        context.startActivity(Intent(context, YtMusicLoginActivity::class.java))
+                    })
+                    Pill("Paste Cookie", onClick = { showCookiePaste = !showCookiePaste })
+                }
+            }
+            if (showCookiePaste) {
+                BasicTextField(
+                    value = rawCookie,
+                    onValueChange = { rawCookie = it },
+                    textStyle = hud.number.copy(color = hud.text),
+                    cursorBrush = SolidColor(hud.accent),
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp, max = 120.dp).background(hud.background).border(hud.line, hud.outline).padding(8.dp),
+                    decorationBox = { inner ->
+                        if (rawCookie.isEmpty()) Text("Paste Cookie header containing SAPISID / __Secure-3PAPISID...", style = hud.caption, color = hud.dim)
+                        inner()
+                    },
+                )
+                Pill("Save Session", active = true, onClick = {
+                    system.saveAccountSession(rawCookie)
+                    rawCookie = ""
+                    showCookiePaste = false
+                })
+            }
+        }
 
         SettingsSection("Look & Accent") {
             Row(Modifier.horizontalScroll(rememberScrollState())) {
@@ -128,10 +172,19 @@ fun SettingsScreen(system: YeaHearSystem, modifier: Modifier = Modifier) {
         }
 
         SettingsSection("Audio, Lockscreen & Battery") {
+            val serviceActive by system.serviceActive.collectAsStateWithLifecycle()
+            TelemetryBadge(
+                text = if (serviceActive) "BACKGROUND SERVICE · ACTIVE" else "BACKGROUND SERVICE · STANDBY",
+                tint = if (serviceActive) hud.accent else hud.dim,
+                borderColor = if (serviceActive) hud.accent else hud.outline,
+            )
+            SettingToggle("Keep playing when minimized / swiped", config.behavior.backgroundPlayback) { v -> set { it.copy(behavior = it.behavior.copy(backgroundPlayback = v)) } }
+            SettingToggle("Pause when headphones unplugged", config.behavior.pauseOnUnplug) { v -> set { it.copy(behavior = it.behavior.copy(pauseOnUnplug = v)) } }
             Text("Preferred YouTube audio codec", style = hud.caption)
             SettingChoice(PlayerConfigCodec.CODECS.toList(), config.behavior.preferredCodec) { v -> set { it.copy(behavior = it.behavior.copy(preferredCodec = v)) } }
             SettingToggle("Auto-recall EQ per device", config.behavior.autoRecallDeviceEq) { v -> set { it.copy(behavior = it.behavior.copy(autoRecallDeviceEq = v)) } }
             SettingToggle("Expanded OLED lockscreen player", config.lockscreen.expandedOledEnabled) { v -> set { it.copy(lockscreen = it.lockscreen.copy(expandedOledEnabled = v)) } }
+            SettingToggle("Show lyrics on OLED lockscreen", config.lockscreen.showLyrics) { v -> set { it.copy(lockscreen = it.lockscreen.copy(showLyrics = v)) } }
             SettingToggle("Anti-burn-in pixel shift", config.lockscreen.oledBurnInShift) { v -> set { it.copy(lockscreen = it.lockscreen.copy(oledBurnInShift = v)) } }
             SettingToggle("Live FFT only when EQ tab open", config.behavior.enableSpectrumWhenEqOpen) { v -> set { it.copy(behavior = it.behavior.copy(enableSpectrumWhenEqOpen = v)) } }
             Pill(

@@ -8,7 +8,7 @@
 
 ### calls
 - [YeaHearSystem](YeaHearSystem.md) `EXTRACTED`
-- ClockSyncFilter `EXTRACTED`
+- [ClockSyncFilter](ClockSyncFilter.md) `EXTRACTED`
 - SyncState `EXTRACTED`
 
 ### contains
@@ -47,7 +47,7 @@
 
 ### references
 - [0.0.5 (2026-12-29)](0.0.5_2026-12-29.md) `INFERRED`
-- SyncCommandListener `EXTRACTED`
+- [SyncCommandListener](SyncCommandListener.md) `EXTRACTED`
 - Where things are `INFERRED`
 - NsdManager `EXTRACTED`
 - Socket `EXTRACTED`

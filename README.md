@@ -10,6 +10,13 @@ OLED interface.
 
 ## What it does
 
+- **YouTube Music account & native scenes:** Optional on-demand WebView login (`SAPISIDHASH`)
+  unlocks personalized **Home** (mood chips, Listen again, Song mixes), **Explore**, **Library**,
+  **Up Next** (automix filter chips + save queue to playlist), **Related**, **Like/Dislike**,
+  **Add to Playlist**, and **Radio Mix**, plus a persistent OLED mini-player bar.
+- **Spotify-style synced lyrics:** Dual-source resolver (LRCLIB + YouTube Music `MPLYt*` fallback)
+  with tap-to-seek scrolling lyrics on **Play** and an optional 3-line synced focus block on the
+  expanded OLED lockscreen (`lockscreen.showLyrics`).
 - **Ad-free YouTube audio playback:** Resolves audio-only adaptive streams directly through YouTube
   InnerTube (`OPUS` preferred, `AAC` fallback) with zero video payload overhead and proactive stream
   URL refresh before expiry.

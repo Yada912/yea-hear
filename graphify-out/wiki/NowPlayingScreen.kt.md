@@ -1,46 +1,43 @@
 # NowPlayingScreen.kt
 
-> 22 nodes · cohesion 0.15
+> 19 nodes · cohesion 0.21
 
 ## Key Concepts
 
-- **NowPlayingScreen.kt** (58 connections) — `app/src/main/kotlin/io/github/yada912/yeahear/ui/NowPlayingScreen.kt`
-- **NowPlayingScreen()** (19 connections) — `app/src/main/kotlin/io/github/yada912/yeahear/ui/NowPlayingScreen.kt`
+- **NowPlayingScreen.kt** (75 connections) — `app/src/main/kotlin/io/github/yada912/yeahear/ui/NowPlayingScreen.kt`
+- **NowPlayingScreen()** (24 connections) — `app/src/main/kotlin/io/github/yada912/yeahear/ui/NowPlayingScreen.kt`
+- **Composable** (8 connections)
 - **ArtworkCard()** (6 connections) — `app/src/main/kotlin/io/github/yada912/yeahear/ui/NowPlayingScreen.kt`
-- **Composable** (6 connections)
-- **spacer** (6 connections)
+- **SpotifyLyricsPanel()** (6 connections) — `app/src/main/kotlin/io/github/yada912/yeahear/ui/NowPlayingScreen.kt`
 - **BalanceSliderCard()** (5 connections) — `app/src/main/kotlin/io/github/yada912/yeahear/ui/NowPlayingScreen.kt`
 - **QuickControlRail()** (5 connections) — `app/src/main/kotlin/io/github/yada912/yeahear/ui/NowPlayingScreen.kt`
+- **formatTimeMs()** (4 connections) — `app/src/main/kotlin/io/github/yada912/yeahear/ui/Components.kt`
+- **TransportRow()** (4 connections) — `app/src/main/kotlin/io/github/yada912/yeahear/ui/NowPlayingScreen.kt`
 - **WaveformScrubber()** (4 connections) — `app/src/main/kotlin/io/github/yada912/yeahear/ui/NowPlayingScreen.kt`
-- **clip** (4 connections)
-- **formatTimeMs()** (3 connections) — `app/src/main/kotlin/io/github/yada912/yeahear/ui/Components.kt`
 - **Modifier** (3 connections)
 - **UnstableApi** (3 connections)
-- **offset** (3 connections)
-- **cornerradius** (2 connections)
-- **producestate** (2 connections)
-- **stroke** (2 connections)
-- **asimagebitmap** (1 connections)
+- **io** (1 connections)
 - **aspectratio** (1 connections)
-- **contentscale** (1 connections)
 - **detecthorizontaldraggestures** (1 connections)
 - **detecttapgestures** (1 connections)
-- **image** (1 connections)
+- **itemsindexed** (1 connections)
+- **lazycolumn** (1 connections)
+- **rememberlazyliststate** (1 connections)
 
 ## Relationships
 
-- [Components.kt](Components.kt.md) (14 shared connections)
-- [EqualizerScreen.kt](EqualizerScreen.kt.md) (11 shared connections)
-- [SyncScreen.kt](SyncScreen.kt.md) (8 shared connections)
-- [LockscreenPlayerActivity.kt](LockscreenPlayerActivity.kt.md) (8 shared connections)
-- [SearchQueueScreen.kt](SearchQueueScreen.kt.md) (5 shared connections)
-- [MainActivity.kt](MainActivity.kt.md) (4 shared connections)
-- [SettingsScreen.kt](SettingsScreen.kt.md) (3 shared connections)
+- [EqualizerScreen.kt](EqualizerScreen.kt.md) (16 shared connections)
+- [LockscreenPlayerActivity.kt](LockscreenPlayerActivity.kt.md) (16 shared connections)
+- [Components.kt](Components.kt.md) (15 shared connections)
+- [SearchQueueScreen.kt](SearchQueueScreen.kt.md) (6 shared connections)
+- [HomeFeedScreen.kt](HomeFeedScreen.kt.md) (5 shared connections)
+- [Theme.kt](Theme.kt.md) (3 shared connections)
 - [YeaHearSystem](YeaHearSystem.md) (3 shared connections)
-- [0.0.5 (2026-12-29)](0.0.5_2026-12-29.md) (2 shared connections)
-- [StereoEqChain](StereoEqChain.md) (2 shared connections)
+- [SettingsScreen.kt](SettingsScreen.kt.md) (2 shared connections)
+- [StereoEqProfile](StereoEqProfile.md) (2 shared connections)
+- [LyricsDocument](LyricsDocument.md) (2 shared connections)
 - [QueueEngine](QueueEngine.md) (2 shared connections)
-- [Modules](Modules.md) (2 shared connections)
+- [ArtworkLoader](ArtworkLoader.md) (1 shared connections)
 
 ## Source Files
 
@@ -49,8 +46,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 93 (90%)
-- INFERRED: 10 (10%)
+- EXTRACTED: 103 (87%)
+- INFERRED: 15 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---
